@@ -1,0 +1,30 @@
+canonical_field,data_type,unit,required_for_core,AR_source,Face_to_Face_source,derivation_or_rule,planned_use,caution
+participant_id,string,none,Yes,filename P2-P5,parent folder P2-P5,Extract participant code without changing it,Pairing and grouping,Confirm with supervisor that conditions are paired
+condition,category,none,Yes,folder Augmented Reality,folder Face-to-Face,Encode as AR or F2F,All analyses,Use one fixed naming convention
+source_file,string,path,Yes,JSON filename,TXT filename,Store relative source path only,Traceability,Do not edit raw files
+sample_index,integer,count,Yes,frameNumber,row order,Preserve original order within participant and condition,Ordering and checks,F2F row order may contain multiple exported streams
+time_raw,string or numeric,source dependent,Yes,time,rec_time,Keep unchanged in a raw companion column,Traceability,Do not compare raw values directly across devices
+timestamp_utc_ms,nullable integer,ms,Recommended,time if its meaning is confirmed,UTC,Preserve absolute time when available,Synchronisation checks,AR time currently appears second-resolution and needs confirmation
+time_s,float,s,Yes,time relative to first retained sample,UTC or rec_time relative to recording start,Create monotonic seconds from recording start,Common timeline,Exact conversion rule is implemented in Week 4
+gaze_valid,boolean,none,Yes,varjoEyetrackingData.status,Gaze X and Gaze Y availability,AR true only when status is Valid; provisional F2F true when both coordinates are finite and represent a gaze sample,Signal-quality report and event input,F2F zero-value semantics must be confirmed before final rule
+validity_source,string,none,Yes,status,coordinate availability,Record the device-specific evidence for gaze_valid,Auditability,Validity definitions are not identical across devices
+left_eye_status,nullable category,none,No,leftStatus,not exported,Keep source value where available,AR quality description,Cannot be compared directly across conditions
+right_eye_status,nullable category,none,No,rightStatus,not exported,Keep source value where available,AR quality description,Cannot be compared directly across conditions
+gaze_x_px,nullable float,pixel,Conditional,not directly available,Scene Cam Original Gaze Gaze X,Keep original value,F2F coordinate inspection,Not a common cross-condition unit
+gaze_y_px,nullable float,pixel,Conditional,not directly available,Scene Cam Original Gaze Gaze Y,Keep original value,F2F coordinate inspection,Axis origin and video resolution need confirmation
+gaze_x_norm,nullable float,dimensionless,Conditional,requires projection definition,gaze_x_px and scene width,Provisional mapping to [-1 1] after metadata are known,Fallback coordinate representation,Normalization does not make angular velocity physically equivalent
+gaze_y_norm,nullable float,dimensionless,Conditional,requires projection definition,gaze_y_px and scene height,Provisional mapping to [-1 1] after metadata are known,Fallback coordinate representation,Confirm whether Y increases downward
+gaze_dir_x,nullable float,dimensionless,Conditional,gazeForward.x,not exported,Keep valid combined gaze direction,AR angular conversion,Unavailable for F2F without camera model
+gaze_dir_y,nullable float,dimensionless,Conditional,gazeForward.y,not exported,Keep valid combined gaze direction,AR angular conversion,Coordinate handedness needs confirmation
+gaze_dir_z,nullable float,dimensionless,Conditional,gazeForward.z,not exported,Keep valid combined gaze direction,AR angular conversion,Forward-axis sign needs confirmation
+gaze_azimuth_deg,nullable float,degree,Preferred,gazeForward vector,gaze_x_px plus horizontal camera calibration,Convert in a camera or head-centred frame,Common spatial metrics,Only comparable after F2F camera metadata are available
+gaze_elevation_deg,nullable float,degree,Preferred,gazeForward vector,gaze_y_px plus vertical camera calibration,Convert in a camera or head-centred frame,Common spatial metrics,Only comparable after F2F camera metadata are available
+left_pupil_raw,nullable float,device unit,No,leftPupilSize or leftPupilDiameterInMM,Left Eye Pupil Area Height Width,Keep device-specific measurements in separate raw fields,Signal-quality context,Do not directly compare values across devices
+right_pupil_raw,nullable float,device unit,No,rightPupilSize or rightPupilDiameterInMM,Right Eye Pupil Area Height Width,Keep device-specific measurements in separate raw fields,Signal-quality context,Definitions and units differ
+eye_openness_left,nullable float,device scale,No,leftEyeOpenness,not exported,Keep AR-only context,AR quality description,Not a cross-condition metric
+eye_openness_right,nullable float,device scale,No,rightEyeOpenness,not exported,Keep AR-only context,AR quality description,Not a cross-condition metric
+source_fixation_label,nullable value,device output,No,not exported,Left and Right Fixations fields,Preserve but exclude from primary detector input,Sanity check only,Device labels must not define only one condition
+source_saccade_label,nullable value,device output,No,not exported,Left and Right Saccades fields,Preserve but exclude from primary detector input,Sanity check only,Device labels must not define only one condition
+avatar_visible,nullable boolean,none,No,avatarVisible,not exported,Keep AR-only context,Exploratory interpretation,Not a balanced cross-condition field
+avatar_is_talking,nullable boolean,none,No,avatarIsTalking,not exported,Keep AR-only context,Exploratory interpretation,Task-phase correspondence needs confirmation
+segment_name,nullable category,none,No,segmentName,marker coordinates only in P2 and not equivalent,Keep AR source value only,Exploratory interpretation,Do not treat as common AOI

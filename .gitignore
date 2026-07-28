@@ -1,0 +1,31 @@
+# Raw recordings and large generated datasets
+Sui Li Demo Data/
+derived_data/
+
+# Publish English documentation only
+docs/*
+!docs/en/
+!docs/en/**
+
+# Local agent and Python artifacts
+.agents/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pyo
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+
+# Large or binary research artifacts
+*.mp4
+*.docx
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

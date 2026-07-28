@@ -1,0 +1,139 @@
+# Project Progress and Roadmap
+
+## Research Question
+
+The project asks whether region-free gaze behaviour differs between an Augmented Reality condition and a Face-to-Face real-world condition, while distinguishing behavioural differences from hardware-induced differences in sampling, validity, coordinate representation, noise, and data loss.
+
+Participants P2-P5 appear in both conditions. They are treated as potentially paired, but participant matching and task-phase equivalence should be confirmed before paired inference.
+
+## Week 1: Project and Dataset Audit
+
+Completed:
+
+- Identified four AR JSON recordings and four F2F tab-separated exports, with two F2F videos per participant.
+- Documented useful time, gaze, validity, pupil, event-label, and context fields.
+- Estimated AR sampling at approximately 50 Hz and the valid F2F gaze stream at approximately 58.82 Hz.
+- Identified the large device and participant differences in apparent gaze availability.
+- Recorded that F2F P2 has 66 columns with marker coordinates, whereas P3-P5 have 26 columns.
+
+Important correction from later work: the initial F2F raw-row gaze percentage is not directly comparable with AR frame validity because the Dikablis export mixes several data streams.
+
+## Week 2: Literature and Metric Selection
+
+Completed:
+
+- Reviewed Salvucci and Goldberg's event-identification taxonomy and the eye-tracking measurement guidance from Holmqvist et al.
+- Selected I-VT and I-DT as the first detector candidates.
+- Selected fixation duration, fixation dispersion, saccade amplitude, peak velocity, and the saccade main sequence as core metrics.
+- Selected scanpath length, step distribution, directional bias, entropy, and recurrence as possible extensions.
+- Deferred microsaccades because the available 50-59 Hz data is not suitable for reliable microsaccade analysis.
+
+## Week 3: Common Schema and Pipeline Design
+
+Completed:
+
+- Defined a canonical sample schema with participant, condition, provenance, time, validity, raw coordinates, angular coordinates, pupil fields, and contextual fields.
+- Chose camera- or head-centred azimuth/elevation as the preferred common spatial representation.
+- Defined separate sample, event, metric, and quality-control outputs.
+- Recorded camera calibration, AR axis convention, zero-coordinate semantics, and participant pairing as explicit unresolved decisions.
+
+## Week 4: Vectorised Cleaning and Rate Matching
+
+The authoritative implementation is `gaze_pipeline/week4_pipeline_v2.py`; outputs are written to the untracked `derived_data/week4_v2` directory.
+
+Completed:
+
+- Implemented pandas/NumPy loaders for both source formats.
+- Added source-level and final-validity fields rather than silently deleting invalid samples.
+- Added cleaning flags for missing coordinates, zero pairs, pupil validity, time validity, out-of-bounds coordinates, and abnormal AR gaze-vector norms.
+- Established relative timelines from AR frame number and F2F UTC milliseconds.
+- Resampled to a regular 50 Hz grid using nearest-neighbour matching within 10 ms.
+- Kept interpolation disabled.
+- Generated canonical samples, resampled samples, a quality summary, and a run manifest.
+
+Key outcome:
+
+- AR 50 Hz coverage: 84.25%-93.83%.
+- F2F 50 Hz coverage before scene-frame bounds are applied: 60.69%-90.80%.
+
+## Week 5: Angular Preparation and Event Prototypes
+
+Completed:
+
+- Verified that all eight local F2F MP4 tracks are 1920 x 1080.
+- Used the official Dikablis Glasses 3 field-camera specification of 116 degrees horizontal and 60 degrees vertical as an explicitly provisional pinhole approximation.
+- Converted in-frame F2F pixels to camera-centred azimuth/elevation.
+- Retained Week 4 v2 AR azimuth/elevation with its provisional axis convention.
+- Excluded out-of-frame F2F coordinates from angular analysis without changing Week 4 outputs.
+- Split valid samples into contiguous segments so event detection never crosses a missing sample.
+- Implemented a shared great-circle angular-distance calculation.
+- Implemented I-VT and I-DT detector prototypes.
+- Evaluated I-VT at 30, 60, and 90 degrees per second.
+- Evaluated I-DT at 1.0, 1.5, and 2.0 degrees.
+- Generated 48 recording-by-parameter sensitivity summaries.
+
+Key outcome:
+
+- F2F angular coverage is 45.70% for P2, 79.67% for P3, 88.36% for P4, and 67.87% for P5.
+- P2 is highly fragmented: 1,339 segments with a 20 ms median duration.
+- Detector outputs are materially parameter-sensitive, especially for F2F P2, P4, and P5.
+- No Week 5 event count should be interpreted as a behavioural condition difference.
+
+## Week 6 Plan: Detector Validation
+
+Target workload: approximately 3-4 focused hours.
+
+Planned deliverables:
+
+- Compare unified detector outputs with the Dikablis fixation/saccade fields as a sanity check, not as final ground truth.
+- Plot or summarise angular-speed distributions by participant and condition.
+- Quantify extreme jumps and assess whether a transparent smoothing rule is necessary.
+- Compare detector agreement across candidate thresholds.
+- Freeze a primary detector configuration only if the choice can be justified.
+
+Supervisor decisions required:
+
+- Whether the official-specification F2F angular approximation is acceptable when recording-specific calibration is unavailable.
+- Whether the current AR `+z forward, +y up` convention is correct.
+- Whether I-VT should remain the primary candidate and I-DT the fixation sensitivity method.
+- Whether P2 should remain in the primary model with quality covariates and a leave-one-participant-out sensitivity analysis.
+
+## Weeks 7-12 Roadmap
+
+### Week 7: Core Metrics
+
+- Freeze metric definitions and units.
+- Compute fixation-duration distributions and dispersion.
+- Compute saccade amplitude, duration, and peak velocity.
+- Produce the first main-sequence diagnostic.
+
+### Week 8: Scanpath Metrics
+
+- Add fixation-centroid scanpath length and step distributions.
+- Add directional bias.
+- Add entropy or recurrence only if the core pipeline is stable.
+
+### Week 9: Statistical Comparison
+
+- Confirm paired or unpaired design with the supervisor.
+- Use participant-level summaries and distribution-aware models.
+- Add temporal coverage, fragmentation, or related quality measures as covariates.
+
+### Week 10: Robustness
+
+- Repeat the analysis across detector thresholds.
+- Compare results with and without P2.
+- Compare specification-based angular results with restricted metrics that do not require angular calibration.
+
+### Week 11: Writing and Figures
+
+- Finalise method diagrams, quality tables, and metric figures.
+- Draft Methods, Results, and Limitations.
+- Ensure every figure and table is generated by a reproducible script.
+
+### Week 12: Final Verification
+
+- Run the pipeline from a clean environment.
+- Verify all reported values against generated summaries.
+- Finalise the discussion of behavioural evidence versus hardware artefacts.
+- Prepare the submission and supervisor handover package.

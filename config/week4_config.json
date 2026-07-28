@@ -1,0 +1,11 @@
+{
+  "data_root": "../Sui Li Demo Data",
+  "output_root": "../derived_data/week4",
+  "target_hz": 50.0,
+  "max_nearest_offset_ms": 10.0,
+  "f2f_zero_pair_is_invalid": true,
+  "f2f_video_width_px": null,
+  "f2f_video_height_px": null,
+  "ar_forward_axis": "+z",
+  "ar_vertical_axis": "+y"
+}

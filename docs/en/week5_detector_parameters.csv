@@ -1,0 +1,18 @@
+parameter_id,stage,parameter,current_value,unit,status,reason_or_interpretation
+W5P01,Input,Authoritative input,derived_data/week4_v2/resampled_50hz,path,Fixed,Uses the user-optimised Week 4 v2 outputs and does not rerun or overwrite Week 4
+W5P02,Reference frame,F2F video resolution,1920 x 1080,pixel,Verified,Read from all eight local MP4 video tracks and consistent with the official device specification
+W5P03,Reference frame,F2F horizontal FOV,116,degree,Specification-based approximation,Official Dikablis Glasses 3 specification rather than recording-specific calibration
+W5P04,Reference frame,F2F vertical FOV,60,degree,Specification-based approximation,Official Dikablis Glasses 3 specification rather than recording-specific calibration
+W5P05,Reference frame,F2F projection model,rectilinear pinhole,none,Provisional,Converts in-frame pixels to camera-centred azimuth and elevation
+W5P06,Reference frame,AR angular coordinates,Week 4 v2 azimuth/elevation,degree,Provisional,Still depends on confirmation of the AR gazeForward axis convention
+W5P07,Validity,F2F out-of-frame coordinates,reject,none,Implemented,Coordinates outside 0-1919 and 0-1079 cannot represent a point in the recorded scene frame
+W5P08,Segmentation,Maximum contiguous valid-sample gap,30,ms,Provisional,At 50 Hz this keeps adjacent 20 ms samples together and splits at any missing grid sample
+W5P09,Segmentation,Minimum reportable segment duration,100,ms,Provisional,Matches the minimum fixation-duration candidate
+W5P10,I-VT,Primary velocity threshold,60,degree/s,Prototype central value,Used only for a primary diagnostic output
+W5P11,I-VT,Sensitivity thresholds,30; 60; 90,degree/s,Implemented,Quantifies detector dependence before freezing a threshold
+W5P12,I-VT,Minimum fixation duration,100,ms,Prototype,Short low-velocity runs are left unclassified
+W5P13,I-VT,Minimum saccade duration,20,ms,Prototype,One 50 Hz interval is the smallest observable event
+W5P14,I-DT,Primary dispersion threshold,1.5,degree,Prototype central value,Used only for a primary diagnostic output
+W5P15,I-DT,Sensitivity dispersion thresholds,1.0; 1.5; 2.0,degree,Implemented,Tests whether fixation output is stable to threshold choice
+W5P16,I-DT,Minimum fixation duration,100,ms,Prototype,Applies the same duration rule across both conditions
+W5P17,Interpretation,Behavioural comparison,disabled in Week 5,none,Deliberate limit,Event counts are detector diagnostics until calibration and parameter validation are stronger

@@ -1,0 +1,21 @@
+{
+  "input_root": "../derived_data/week4_v2/resampled_50hz",
+  "output_root": "../derived_data/week5",
+  "target_hz": 50.0,
+  "max_contiguous_gap_ms": 30.0,
+  "minimum_segment_duration_ms": 100.0,
+  "f2f_video_width_px": 1920,
+  "f2f_video_height_px": 1080,
+  "f2f_horizontal_fov_deg": 116.0,
+  "f2f_vertical_fov_deg": 60.0,
+  "f2f_reject_out_of_bounds": true,
+  "ivt_primary_threshold_deg_s": 60.0,
+  "ivt_sensitivity_thresholds_deg_s": [30.0, 60.0, 90.0],
+  "fixation_min_duration_ms": 100.0,
+  "saccade_min_duration_ms": 20.0,
+  "idt_primary_dispersion_deg": 1.5,
+  "idt_sensitivity_dispersion_deg": [1.0, 1.5, 2.0],
+  "idt_min_duration_ms": 100.0,
+  "calibration_status": "specification_based_approximation",
+  "calibration_source": "Ergoneers Dikablis Glasses 3 quick-start specification: 1920x1080, horizontal/vertical FOV 116/60 degrees"
+}
