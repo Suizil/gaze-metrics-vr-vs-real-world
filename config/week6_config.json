@@ -1,0 +1,15 @@
+{
+  "angular_input_root": "../derived_data/week5/angular_samples",
+  "canonical_input_root": "../derived_data/week4_v2/canonical",
+  "output_root": "../derived_data/week6",
+  "velocity_thresholds_deg_s": [30.0, 60.0, 90.0],
+  "primary_velocity_threshold_deg_s": 60.0,
+  "dispersion_thresholds_deg": [1.0, 1.5, 2.0],
+  "primary_dispersion_threshold_deg": 1.5,
+  "fixation_min_duration_ms": 100.0,
+  "saccade_min_duration_ms": 20.0,
+  "smoothing_modes": ["raw", "median3"],
+  "speed_diagnostic_thresholds_deg_s": [200.0, 500.0, 1000.0],
+  "device_label_policy": "conservative_binocular",
+  "interpretation_status": "sanity_check_not_ground_truth"
+}

@@ -1,0 +1,5 @@
+﻿participant_id,angular_valid_samples,device_fixation_samples,device_saccade_samples,device_conflict_samples,device_unlabelled_samples,usable_device_label_samples,usable_device_label_ratio,conflict_ratio,label_policy,interpretation_status
+P2,5321,2933,1232,38,1118,4165,0.782748,0.007142,conservative_binocular,sanity_check_not_ground_truth
+P3,9996,8687,447,382,480,9134,0.913766,0.038215,conservative_binocular,sanity_check_not_ground_truth
+P4,11025,9841,385,601,198,10226,0.927528,0.054512,conservative_binocular,sanity_check_not_ground_truth
+P5,8991,7706,432,653,200,8138,0.905127,0.072628,conservative_binocular,sanity_check_not_ground_truth

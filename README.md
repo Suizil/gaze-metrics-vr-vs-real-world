@@ -6,27 +6,29 @@ The recordings were collected with different eye-tracking systems and expose gaz
 
 ## Current Status
 
-Work is complete through Week 5:
+Work is complete through Week 6:
 
 - Dataset audit for participants P2-P5 in both conditions.
 - Literature-guided selection of I-VT, I-DT, fixation, saccade, main-sequence, and scanpath metrics.
 - Common data schema and reproducible pipeline design.
 - Vectorised Week 4 cleaning, quality auditing, and conservative 50 Hz rate matching.
 - Week 5 angular-coordinate preparation, gap segmentation, I-VT/I-DT prototypes, and threshold sensitivity analysis.
+- Week 6 detector validation against Dikablis device labels, speed-tail diagnostics, and segment-aware median-3 sensitivity analysis.
 
-No final behavioural conclusion has been drawn. The current event counts are detector diagnostics because camera calibration, AR axis conventions, signal fragmentation, and threshold sensitivity still require validation.
+No final behavioural conclusion has been drawn. Raw I-VT at 90 degrees per second is the leading provisional candidate, but parameters remain unfrozen pending supervisor review because the Dikablis labels are not manual ground truth and smoothing affects F2F much more than AR.
 
 ## Repository Contents
 
 ```text
 config/                       Pipeline configuration files
 docs/en/                      English project notes, decisions, and roadmap
-gaze_pipeline/                Week 4 and Week 5 pipeline implementations
+gaze_pipeline/                Week 4-6 pipeline implementations
 results/                      Compact, versioned result summaries only
 scripts/                      Output-validation and document helper scripts
 tests/                        Unit tests for loading, cleaning, resampling, and events
 run_week4_v2.py               Authoritative Week 4 entry point
 run_week5.py                  Week 5 entry point
+run_week6.py                  Week 6 validation entry point
 requirements.txt              Python dependencies
 ```
 
@@ -72,6 +74,12 @@ Run Week 5 angular preparation and event-detector prototypes:
 python run_week5.py --config config/week5_config.json
 ```
 
+Run Week 6 detector validation and smoothing sensitivity analysis:
+
+```powershell
+python run_week6.py --config config/week6_config.json
+```
+
 Run all tests:
 
 ```powershell
@@ -83,6 +91,7 @@ Validate generated outputs:
 ```powershell
 python scripts/validate_week4_outputs.py
 python scripts/validate_week5_outputs.py
+python scripts/validate_week6_outputs.py
 ```
 
 ## Current Technical Decisions
@@ -96,7 +105,9 @@ python scripts/validate_week5_outputs.py
 - F2F angular mapping: rectilinear pinhole approximation, explicitly marked as non-recording-specific calibration.
 - I-VT sensitivity thresholds: 30, 60, and 90 degrees per second.
 - I-DT sensitivity thresholds: 1.0, 1.5, and 2.0 degrees.
-- Week 5 outputs are method diagnostics, not evidence of a condition effect.
+- Leading Week 6 I-VT candidate: raw angular data at 90 degrees per second; not yet frozen.
+- Median-3 smoothing: retained as a sensitivity transform, not accepted as default processing.
+- Week 5-6 outputs are method diagnostics, not evidence of a condition effect.
 
 ## Selected Quality Findings
 
@@ -113,9 +124,10 @@ After Week 5 removes gaze coordinates outside the verified 1920 x 1080 scene fra
 
 F2F P2 is particularly fragmented, with 1,339 valid segments and a median segment duration of 20 ms. Detector output also changes materially across candidate thresholds, so parameter selection and signal-quality covariates must be addressed before behavioural comparison.
 
+In Week 6, raw I-VT at 90 degrees per second achieved a participant-macro balanced accuracy of 0.895 against usable Dikablis device labels. Median-3 smoothing reduced F2F p99 angular speeds by 12.8%-43.2%, compared with only 1.0%-2.8% for AR, so smoothing is not adopted by default.
+
 ## Planned Work
 
-- Week 6: validate event detectors against Dikablis labels, inspect velocity distributions, and decide whether smoothing is justified.
 - Week 7: compute core fixation and saccade metrics.
 - Week 8: add selected scanpath metrics.
 - Week 9: run paired statistical comparisons and quality-covariate models.

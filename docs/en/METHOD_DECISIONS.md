@@ -62,7 +62,8 @@ This is a specification-based approximation rather than recording-specific calib
 ### I-VT
 
 - Sensitivity thresholds: 30, 60, and 90 degrees per second.
-- Provisional central output: 60 degrees per second.
+- Leading Week 6 candidate: raw angular data at 90 degrees per second.
+- Parameter status: not frozen pending supervisor review.
 - Minimum fixation duration: 100 ms.
 - Minimum saccade duration: 20 ms.
 - Strength: directly supports saccade amplitude, peak velocity, and main-sequence analysis.
@@ -76,9 +77,23 @@ This is a specification-based approximation rather than recording-specific calib
 - Strength: interpretable fixation duration and dispersion.
 - Risk: current F2F results, particularly P2 and P4, are strongly threshold-dependent.
 
+### Smoothing
+
+- Candidate sensitivity transform: three-sample median within each valid segment.
+- The transform never crosses an invalid sample or segment boundary, and angular speed is recomputed afterward.
+- It is not accepted as default processing because it reduces F2F p99 speed by 12.8%-43.2% but AR p99 speed by only 1.0%-2.8%.
+- The unequal effect may reflect hardware noise, the specification-based F2F angular conversion, real signal differences, or a combination of these factors.
+
+### Device-Label Validation
+
+- Left/right Dikablis fixation and saccade flags are combined conservatively.
+- Binocular disagreements, within-eye conflicts, and unlabelled samples are excluded.
+- Device labels are used as a sanity-check reference only, not as manual ground truth.
+- Raw I-VT at 90 degrees per second currently gives the strongest participant-level balanced accuracy, but the moderate pooled kappa and class imbalance prevent automatic parameter freezing.
+
 ## Current Interpretation Boundary
 
-Week 5 event tables are detector diagnostics. They must not be used to claim that one condition has more fixations, more saccades, faster saccades, or different visual behaviour.
+Week 5 event tables and Week 6 validation tables are detector diagnostics. They must not be used to claim that one condition has more fixations, more saccades, faster saccades, or different visual behaviour.
 
 A behavioural comparison requires:
 

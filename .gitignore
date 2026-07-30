@@ -6,6 +6,7 @@ derived_data/
 docs/*
 !docs/en/
 !docs/en/**
+docs/en/*_preview/
 
 # Local agent and Python artifacts
 .agents/
@@ -17,6 +18,7 @@ __pycache__/
 # Local environments and secrets
 .venv/
 venv/
+.tools/
 .env
 .env.*
 

@@ -1,0 +1,12 @@
+{
+  "status": "not_frozen_pending_supervisor_review",
+  "best_label_agreement_candidate": {
+    "smoothing_mode": "raw",
+    "velocity_threshold_deg_s": 90.0,
+    "macro_balanced_accuracy": 0.895138,
+    "minimum_participant_balanced_accuracy": 0.805536,
+    "cohen_kappa": 0.472144
+  },
+  "reason": "Dikablis labels are a sanity-check reference rather than ground truth; smoothing and threshold choices must also be judged by spike reduction, event-count stability, and participant-level consistency.",
+  "recommended_next_action": "Review participant-level agreement and smoothing impact with the supervisor before freezing the primary I-VT configuration."
+}

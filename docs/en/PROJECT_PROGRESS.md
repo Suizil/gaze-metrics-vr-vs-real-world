@@ -79,23 +79,35 @@ Key outcome:
 - Detector outputs are materially parameter-sensitive, especially for F2F P2, P4, and P5.
 - No Week 5 event count should be interpreted as a behavioural condition difference.
 
-## Week 6 Plan: Detector Validation
+## Week 6: Detector Validation and Parameter Decision
 
-Target workload: approximately 3-4 focused hours.
+Completed:
 
-Planned deliverables:
+- Added a reproducible validation stage covering all eight recordings.
+- Combined left/right Dikablis fixation and saccade fields with a conservative binocular policy.
+- Excluded conflicting and unlabelled device samples from agreement calculations.
+- Compared raw and segment-aware median-3 angular samples.
+- Recomputed angular speed after smoothing and summarised extreme-speed tails.
+- Compared I-VT agreement at 30, 60, and 90 degrees per second.
+- Compared I-DT fixation overlap at 1.0, 1.5, and 2.0 degrees.
+- Added five focused unit tests and a read-only output validator.
 
-- Compare unified detector outputs with the Dikablis fixation/saccade fields as a sanity check, not as final ground truth.
-- Plot or summarise angular-speed distributions by participant and condition.
-- Quantify extreme jumps and assess whether a transparent smoothing rule is necessary.
-- Compare detector agreement across candidate thresholds.
-- Freeze a primary detector configuration only if the choice can be justified.
+Key outcome:
+
+- Usable F2F device-label coverage ranges from 78.3% for P2 to 92.8% for P4.
+- Raw I-VT at 90 degrees per second is the leading candidate, with participant-macro balanced accuracy 0.895 and pooled Cohen's kappa 0.472.
+- Median-3 reduces F2F p99 speed by 12.8%-43.2% but AR p99 speed by only 1.0%-2.8%.
+- F2F saccade event counts at 60 degrees per second change by -8.9% to -37.4% after median-3, so smoothing is not accepted as default processing.
+- Detector parameters remain unfrozen pending supervisor review.
+- No result is interpreted as an AR-versus-F2F behavioural difference.
 
 Supervisor decisions required:
 
 - Whether the official-specification F2F angular approximation is acceptable when recording-specific calibration is unavailable.
 - Whether the current AR `+z forward, +y up` convention is correct.
 - Whether I-VT should remain the primary candidate and I-DT the fixation sensitivity method.
+- Whether raw I-VT at 90 degrees per second should become the primary setting, with 60 degrees per second and median-3 retained as sensitivity analyses.
+- Whether a small manually annotated subset is needed before parameter freezing.
 - Whether P2 should remain in the primary model with quality covariates and a leave-one-participant-out sensitivity analysis.
 
 ## Weeks 7-12 Roadmap

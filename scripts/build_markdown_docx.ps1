@@ -18,8 +18,10 @@ function Escape-XmlText {
 function Clean-MarkdownText {
     param([AllowEmptyString()][string]$Text)
     $clean = $Text -replace '\*\*', ''
+    $clean = $clean -replace '(?<!\*)\*([^*\r\n]+)\*(?!\*)', '$1'
     $clean = $clean -replace '`', ''
     $clean = $clean -replace '\[(.*?)\]\((.*?)\)', '$1 ($2)'
+    $clean = $clean -replace '<(https?://[^>]+)>', '$1'
     return $clean
 }
 
@@ -54,7 +56,7 @@ function New-ParagraphXml {
     }
 
     $displayText = switch ($Style) {
-        'Bullet' { "• $Text" }
+        'Bullet' { "$([char]0x2022) $Text" }
         default { $Text }
     }
 
@@ -145,11 +147,11 @@ for ($index = 0; $index -lt $lines.Count; $index++) {
         $bodyParts.Add((New-ParagraphXml -Text $Matches[1] -Style Heading2))
         continue
     }
-    if ($line -match '^[-*] (.+)$') {
+    if ($line -match '^\s*[-*] (.+)$') {
         $bodyParts.Add((New-ParagraphXml -Text $Matches[1] -Style Bullet))
         continue
     }
-    if ($line -match '^(\d+\. .+)$') {
+    if ($line -match '^\s*(\d+\. .+)$') {
         $bodyParts.Add((New-ParagraphXml -Text $Matches[1] -Style Number))
         continue
     }
