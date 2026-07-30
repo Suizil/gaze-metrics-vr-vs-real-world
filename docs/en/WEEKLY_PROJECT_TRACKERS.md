@@ -1,4 +1,4 @@
-# Project Trackers: Weeks 1-5
+# Project Trackers: Weeks 1-6
 
 The `Meeting Agenda` section is intentionally left blank on every tracker.
 
@@ -163,3 +163,36 @@ The `Meeting Agenda` section is intentionally left blank on every tracker.
 - F2F P2/P5 have reduced angular coverage, and P2 is highly fragmented.
 - Detector outputs are threshold-sensitive; F2F P3 also contains implausibly high velocity spikes.
 - Current event counts are diagnostic only, not evidence of AR/F2F behavioural differences.
+
+## Week 6 - Detector Validation and Parameter Decision
+
+### Key milestone status
+
+| Key milestone | Status | Status note |
+|---|---|---|
+| Project Topic & High-Level Scope | Completed | Scope remains stable |
+| Problem Analysis | Completed | Validation and preprocessing risks quantified |
+| Research Insight | On track | Detector-validation evidence documented |
+| Research Contribution | Not started | Formal condition comparison has not begun |
+| Design and Implementation | On track | Reproducible validation stage completed |
+| Evaluation | Issues | Detector parameters remain unfrozen |
+| Reflection | On track | Parameter decision boundary recorded |
+| Dissertation | On track | Week 6 methods and limitations documented |
+
+### Completed Activities This week
+
+- Validated I-VT/I-DT candidates and raw versus segment-aware median-3 processing across all 8 recordings.
+- Found raw I-VT at 90 deg/s to be the leading device-label agreement candidate: macro balanced accuracy 0.895 and pooled Cohen's kappa 0.472.
+- Passed 5 focused unit tests and the read-only Week 6 output validator.
+
+### Upcoming Activities - Next week
+
+- Review raw I-VT at 90 deg/s and the need for a manually annotated subset with the supervisor.
+- Freeze the primary detector only after supervisor approval.
+- Then compute core fixation/saccade metrics and the first main-sequence diagnostic.
+
+### Issues, Risks and Concerns
+
+- Dikablis automated labels are a sanity-check reference rather than manual ground truth; pooled kappa is only moderate.
+- Median-3 reduces F2F p99 speed by 12.8%-43.2%, compared with 1.0%-2.8% for AR, so adopting it by default could create asymmetric preprocessing.
+- Parameters remain unfrozen, F2F angles remain specification-based approximations, and no AR/F2F behavioural comparison has started.
