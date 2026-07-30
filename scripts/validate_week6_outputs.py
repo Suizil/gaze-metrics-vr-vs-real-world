@@ -98,6 +98,9 @@ def main() -> int:
         raise AssertionError("Manifest recording counts do not match the dataset")
     if manifest["decision"] != decision:
         raise AssertionError("Manifest decision does not match detector_decision.json")
+    for field in ("angular_input_root", "canonical_input_root", "output_root"):
+        if Path(manifest["config"][field]).is_absolute():
+            raise AssertionError(f"Manifest path must be repository-relative: {field}")
 
     print("Validated all Week 6 tables: 16 speed rows, 4 label-quality rows, and 54 detector rows.")
     print("Decision remains not frozen pending supervisor review.")

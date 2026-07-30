@@ -1,0 +1,8 @@
+analysis_component,candidate_values,week6_result,current_decision,rationale
+I-VT velocity threshold,"30; 60; 90 deg/s","Raw 90 deg/s: macro participant balanced accuracy 0.895; minimum participant balanced accuracy 0.806; pooled kappa 0.472",Provisional candidate only,"Best agreement with device-generated F2F labels, but those labels are not manual ground truth"
+Smoothing,"raw; median-3","Median-3 reduced F2F p99 speed by 12.8%-43.2%, versus 1.0%-2.8% for AR; some F2F event counts changed substantially",Not selected,"Condition-dependent impact could remove noise or alter event boundaries"
+I-DT dispersion threshold,"1.0; 1.5; 2.0 degrees","Median-3 and larger thresholds increased fixation recall, but participant P4 remained strongly threshold-sensitive",Not selected,"I-DT comparison only evaluates fixation overlap and does not establish a ground-truth optimum"
+Fixation minimum duration,100 ms,"Held constant during Week 6",Retain as prototype setting,"Needed to isolate threshold and smoothing effects"
+Saccade minimum duration,20 ms,"Held constant during Week 6",Retain as prototype setting,"Needed to isolate threshold and smoothing effects"
+Dikablis reference labels,Conservative binocular policy,"Usable label ratios: P2 78.3%; P3 91.4%; P4 92.8%; P5 90.5%",Sanity check only,"Conflicting and unlabelled samples are excluded; automatic device labels are not manual annotations"
+Parameter freeze,N/A,"No setting is robustly justified across label agreement, spike reduction, and event stability",Pending supervisor review,"Discuss raw 90 deg/s and smoothing sensitivity before preregistering the primary detector"

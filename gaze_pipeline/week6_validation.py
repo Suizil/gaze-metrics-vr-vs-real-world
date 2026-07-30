@@ -26,6 +26,9 @@ from gaze_pipeline.week5_events import (
 )
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
 SPEED_FIELDS = [
     "participant_id",
     "condition",
@@ -645,9 +648,12 @@ def _write_csv(path: Path, rows: Iterable[dict[str, Any]], fieldnames: Sequence[
 
 def _serialisable_config(config: Week6Config) -> dict[str, Any]:
     values = asdict(config)
-    values["angular_input_root"] = str(config.angular_input_root)
-    values["canonical_input_root"] = str(config.canonical_input_root)
-    values["output_root"] = str(config.output_root)
+    for field in ("angular_input_root", "canonical_input_root", "output_root"):
+        path = getattr(config, field).resolve()
+        try:
+            values[field] = path.relative_to(PROJECT_ROOT).as_posix()
+        except ValueError:
+            values[field] = path.as_posix()
     for field in (
         "velocity_thresholds_deg_s",
         "dispersion_thresholds_deg",

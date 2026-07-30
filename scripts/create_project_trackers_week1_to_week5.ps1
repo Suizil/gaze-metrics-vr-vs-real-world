@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 
+# Historical filename retained for compatibility; the tracker now covers Weeks 1-6.
+
 function Get-Rgb([int]$R, [int]$G, [int]$B) {
     return $R + (256 * $G) + (65536 * $B)
 }
@@ -261,14 +263,42 @@ $weeks = @(
             'Detector outputs are threshold-sensitive; F2F P3 has extreme velocity spikes.',
             'Event counts are diagnostic only, not evidence of AR/F2F behavioural differences.'
         )
+    },
+    @{
+        Title = 'Week 6 - Detector Validation and Parameter Decision'
+        Statuses = @(
+            @{ State = 'Completed'; Text = "Completed`r`nScope stable" },
+            @{ State = 'Completed'; Text = "Completed`r`nRisks quantified" },
+            @{ State = 'On track'; Text = "On track`r`nValidation insight" },
+            @{ State = 'Not Started'; Text = "Not started`r`nNo condition claim" },
+            @{ State = 'On track'; Text = "On track`r`nValidation built" },
+            @{ State = 'Issues'; Text = "Issues`r`nParameters open" },
+            @{ State = 'On track'; Text = "On track`r`nDecision logged" },
+            @{ State = 'On track'; Text = "On track`r`nWeek 6 written" }
+        )
+        Completed = @(
+            'Validated I-VT/I-DT candidates and raw versus median-3 across all 8 recordings.',
+            'Raw I-VT 90 deg/s led device-label agreement: balanced accuracy 0.895; kappa 0.472.',
+            'Passed 5 focused tests and the read-only Week 6 output validator.'
+        )
+        Upcoming = @(
+            'Review raw I-VT 90 deg/s and manual annotation needs with the supervisor.',
+            'Freeze the primary detector only after supervisor approval.',
+            'Then compute core fixation/saccade metrics and the first main-sequence diagnostic.'
+        )
+        Issues = @(
+            'Dikablis labels are a sanity check, not manual ground truth; pooled kappa is 0.472.',
+            'Median-3 changes F2F p99 speed far more than AR, risking asymmetric preprocessing.',
+            'Parameters remain unfrozen; no AR/F2F behavioural comparison has started.'
+        )
     }
 )
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $docsDir = Join-Path $projectRoot 'docs'
-$outputPptx = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_5.pptx'
-$outputPdf = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_5.pdf'
-$previewDir = Join-Path $docsDir 'project_trackers_preview'
+$outputPptx = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_6.pptx'
+$outputPdf = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_6.pdf'
+$previewDir = Join-Path $docsDir 'project_trackers_week1_to_week6_preview'
 New-Item -ItemType Directory -Path $previewDir -Force | Out-Null
 
 $powerPoint = $null

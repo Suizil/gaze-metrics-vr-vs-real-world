@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-07-30T22:49:43.390432+00:00",
+  "pipeline_stage": "week6_detector_validation",
+  "config": {
+    "angular_input_root": "derived_data/week5/angular_samples",
+    "canonical_input_root": "derived_data/week4_v2/canonical",
+    "output_root": "derived_data/week6",
+    "velocity_thresholds_deg_s": [
+      30.0,
+      60.0,
+      90.0
+    ],
+    "primary_velocity_threshold_deg_s": 60.0,
+    "dispersion_thresholds_deg": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "primary_dispersion_threshold_deg": 1.5,
+    "fixation_min_duration_ms": 100.0,
+    "saccade_min_duration_ms": 20.0,
+    "smoothing_modes": [
+      "raw",
+      "median3"
+    ],
+    "speed_diagnostic_thresholds_deg_s": [
+      200.0,
+      500.0,
+      1000.0
+    ],
+    "device_label_policy": "conservative_binocular",
+    "interpretation_status": "sanity_check_not_ground_truth"
+  },
+  "recording_count": 8,
+  "f2f_recording_count": 4,
+  "generated_files": [
+    "speed_distribution_summary.csv",
+    "device_label_quality_summary.csv",
+    "ivt_label_agreement_by_recording.csv",
+    "ivt_label_agreement_aggregate.csv",
+    "idt_fixation_overlap.csv",
+    "smoothing_impact_summary.csv",
+    "detector_decision.json"
+  ],
+  "decision": {
+    "status": "not_frozen_pending_supervisor_review",
+    "best_label_agreement_candidate": {
+      "smoothing_mode": "raw",
+      "velocity_threshold_deg_s": 90.0,
+      "macro_balanced_accuracy": 0.895138,
+      "minimum_participant_balanced_accuracy": 0.805536,
+      "cohen_kappa": 0.472144
+    },
+    "reason": "Dikablis labels are a sanity-check reference rather than ground truth; smoothing and threshold choices must also be judged by spike reduction, event-count stability, and participant-level consistency.",
+    "recommended_next_action": "Review participant-level agreement and smoothing impact with the supervisor before freezing the primary I-VT configuration."
+  },
+  "important_limits": [
+    "Dikablis labels are device-generated sanity-check references, not manual ground truth.",
+    "Conflicting binocular labels and unlabelled samples are excluded from agreement metrics.",
+    "I-VT sample-level agreement is evaluated before minimum-duration event filtering.",
+    "Median-3 smoothing is a candidate sensitivity transform, not an automatically accepted correction.",
+    "No AR versus F2F behavioural comparison is performed in Week 6."
+  ]
+}

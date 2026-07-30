@@ -54,4 +54,4 @@ E:\python\python.exe scripts\validate_week6_outputs.py
 E:\python\python.exe -m pytest -q -p no:cacheprovider
 ```
 
-Key outputs are in `derived_data/week6`; the concise decision table is `docs/week6_validation_parameters.csv`.
+Generated outputs are written to `derived_data/week6`. Compact versioned results are in `results`, and the concise decision table is `docs/en/week6_validation_parameters.csv`.
