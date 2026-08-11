@@ -6,7 +6,7 @@ The recordings were collected with different eye-tracking systems and expose gaz
 
 ## Current Status
 
-Work is complete through Week 6:
+Work is complete through Week 7:
 
 - Dataset audit for participants P2-P5 in both conditions.
 - Literature-guided selection of I-VT, I-DT, fixation, saccade, main-sequence, and scanpath metrics.
@@ -14,21 +14,23 @@ Work is complete through Week 6:
 - Vectorised Week 4 cleaning, quality auditing, and conservative 50 Hz rate matching.
 - Week 5 angular-coordinate preparation, gap segmentation, I-VT/I-DT prototypes, and threshold sensitivity analysis.
 - Week 6 detector validation against Dikablis device labels, speed-tail diagnostics, and segment-aware median-3 sensitivity analysis.
+- Week 7 interval-aware fixation/saccade metrics and participant-level main-sequence diagnostics.
 
-No final behavioural conclusion has been drawn. Raw I-VT at 90 degrees per second is the leading provisional candidate, but parameters remain unfrozen pending supervisor review because the Dikablis labels are not manual ground truth and smoothing affects F2F much more than AR.
+No final behavioural conclusion has been drawn. Raw I-VT at 90 degrees per second remains the leading provisional candidate, with raw 60 degrees per second retained as sensitivity output. Week 7 metrics expose major F2F peak-velocity and threshold-sensitivity concerns that must be resolved before inference.
 
 ## Repository Contents
 
 ```text
 config/                       Pipeline configuration files
 docs/en/                      English project notes, decisions, and roadmap
-gaze_pipeline/                Week 4-6 pipeline implementations
+gaze_pipeline/                Week 4-7 pipeline implementations
 results/                      Compact, versioned result summaries only
 scripts/                      Output-validation and document helper scripts
 tests/                        Unit tests for loading, cleaning, resampling, and events
 run_week4_v2.py               Authoritative Week 4 entry point
 run_week5.py                  Week 5 entry point
 run_week6.py                  Week 6 validation entry point
+run_week7.py                  Week 7 core-metric entry point
 requirements.txt              Python dependencies
 ```
 
@@ -80,6 +82,12 @@ Run Week 6 detector validation and smoothing sensitivity analysis:
 python run_week6.py --config config/week6_config.json
 ```
 
+Run Week 7 interval-aware core metrics and main-sequence diagnostics:
+
+```powershell
+python run_week7.py --config config/week7_config.json
+```
+
 Run all tests:
 
 ```powershell
@@ -92,6 +100,7 @@ Validate generated outputs:
 python scripts/validate_week4_outputs.py
 python scripts/validate_week5_outputs.py
 python scripts/validate_week6_outputs.py
+python scripts/validate_week7_outputs.py
 ```
 
 ## Current Technical Decisions
@@ -107,7 +116,9 @@ python scripts/validate_week6_outputs.py
 - I-DT sensitivity thresholds: 1.0, 1.5, and 2.0 degrees.
 - Leading Week 6 I-VT candidate: raw angular data at 90 degrees per second; not yet frozen.
 - Median-3 smoothing: retained as a sensitivity transform, not accepted as default processing.
-- Week 5-6 outputs are method diagnostics, not evidence of a condition effect.
+- Week 7 event velocity: assigned to the interval ending at the current sample; boundary-sample velocity is excluded from event peak velocity.
+- Week 7 core metrics: spherical fixation dispersion; saccade amplitude, duration, rate, peak velocity, direction entropy and path efficiency; participant-level main sequence.
+- Week 5-7 outputs are method diagnostics, not evidence of a condition effect.
 
 ## Selected Quality Findings
 
@@ -126,9 +137,10 @@ F2F P2 is particularly fragmented, with 1,339 valid segments and a median segmen
 
 In Week 6, raw I-VT at 90 degrees per second achieved a participant-macro balanced accuracy of 0.895 against usable Dikablis device labels. Median-3 smoothing reduced F2F p99 angular speeds by 12.8%-43.2%, compared with only 1.0%-2.8% for AR, so smoothing is not adopted by default.
 
+In Week 7, quality-restricted participant-level main-sequence R-squared values were 0.812-0.896 for AR and 0.147-0.639 for F2F. At the 90 degrees-per-second candidate setting, 68.71% of F2F P3 saccade candidates exceeded the transparent 1000 degrees-per-second quality flag. These are signal-quality diagnostics, not behavioural findings.
+
 ## Planned Work
 
-- Week 7: compute core fixation and saccade metrics.
 - Week 8: add selected scanpath metrics.
 - Week 9: run paired statistical comparisons and quality-covariate models.
 - Week 10: conduct robustness and sensitivity analyses.

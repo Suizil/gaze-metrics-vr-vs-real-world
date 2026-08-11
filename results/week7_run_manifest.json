@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-08-10T17:28:25.821946+00:00",
+  "pipeline_stage": "week7_core_metrics",
+  "config": {
+    "angular_input_root": "derived_data/week5/angular_samples",
+    "output_root": "derived_data/week7",
+    "velocity_thresholds_deg_s": [
+      90.0,
+      60.0
+    ],
+    "candidate_primary_velocity_threshold_deg_s": 90.0,
+    "fixation_min_duration_ms": 100.0,
+    "saccade_min_duration_ms": 20.0,
+    "direction_bin_count": 8,
+    "main_sequence_min_saccades": 10,
+    "main_sequence_peak_velocity_limit_deg_s": 1000.0,
+    "parameter_status": "provisional_pending_supervisor_approval",
+    "interpretation_status": "descriptive_diagnostic_no_condition_inference"
+  },
+  "recording_count": 8,
+  "event_count": 18899,
+  "summary_row_count": 16,
+  "main_sequence_row_count": 32,
+  "generated_files": [
+    "ivt_events.csv",
+    "recording_metric_summary.csv",
+    "main_sequence_summary.csv"
+  ],
+  "method_decisions": [
+    "Velocity is assigned to the interval ending at the current sample.",
+    "Raw 90 deg/s is a candidate primary configuration, not a frozen parameter.",
+    "Raw 60 deg/s is retained as a sensitivity configuration.",
+    "Fixation dispersion uses spherical RMS radius around a unit-vector centroid.",
+    "Main-sequence fits are participant-level diagnostics and are not pooled condition tests.",
+    "Events above the peak-velocity quality limit remain in the event table."
+  ],
+  "important_limits": [
+    "The common 50 Hz rate limits peak-velocity resolution for short saccades.",
+    "F2F angles use a specification-based FOV approximation rather than recording calibration.",
+    "The AR axis convention remains provisional.",
+    "Task-phase equivalence and participant pairing are not yet confirmed for inference.",
+    "No AR-versus-F2F behavioural comparison is performed in Week 7."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "angular_input_root": "../derived_data/week5/angular_samples",
+  "output_root": "../derived_data/week7",
+  "velocity_thresholds_deg_s": [90.0, 60.0],
+  "candidate_primary_velocity_threshold_deg_s": 90.0,
+  "fixation_min_duration_ms": 100.0,
+  "saccade_min_duration_ms": 20.0,
+  "direction_bin_count": 8,
+  "main_sequence_min_saccades": 10,
+  "main_sequence_peak_velocity_limit_deg_s": 1000.0,
+  "parameter_status": "provisional_pending_supervisor_approval",
+  "interpretation_status": "descriptive_diagnostic_no_condition_inference"
+}

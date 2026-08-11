@@ -291,14 +291,42 @@ $weeks = @(
             'Median-3 changes F2F p99 speed far more than AR, risking asymmetric preprocessing.',
             'Parameters remain unfrozen; no AR/F2F behavioural comparison has started.'
         )
+    },
+    @{
+        Title = 'Week 7 - Core Metrics and Main-Sequence Diagnostics'
+        Statuses = @(
+            @{ State = 'Completed'; Text = "Completed`r`nScope stable" },
+            @{ State = 'Completed'; Text = "Completed`r`nSemantics fixed" },
+            @{ State = 'On track'; Text = "On track`r`nMetrics defended" },
+            @{ State = 'Not Started'; Text = "Not started`r`nNo condition claim" },
+            @{ State = 'On track'; Text = "On track`r`nMetrics built" },
+            @{ State = 'Issues'; Text = "Issues`r`nF2F quality" },
+            @{ State = 'On track'; Text = "On track`r`nRationale logged" },
+            @{ State = 'On track'; Text = "On track`r`nWeek 7 written" }
+        )
+        Completed = @(
+            'Implemented interval-aware I-VT and core fixation/saccade metrics for all 8 recordings.',
+            'Produced 18,899 events, 16 recording summaries and 32 main-sequence diagnostics.',
+            'Passed 6 focused tests and the validator; retained 90 deg/s plus 60 deg/s sensitivity.'
+        )
+        Upcoming = @(
+            'Obtain detector-freeze and comparable task-phase decisions from the supervisor.',
+            'Prioritise angular-threshold RQA if task alignment remains uncertain.',
+            'Add MultiMatch only after comparable phases and spatial meaning are confirmed.'
+        )
+        Issues = @(
+            'F2F P3 has 68.71% of 90 deg/s saccades above the 1000 deg/s quality flag.',
+            'F2F diagnostics remain device- and threshold-sensitive, with weaker main sequences.',
+            'Results are descriptive only; parameters, pairing and angular calibration remain open.'
+        )
     }
 )
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $docsDir = Join-Path $projectRoot 'docs'
-$outputPptx = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_6.pptx'
-$outputPdf = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_6.pdf'
-$previewDir = Join-Path $docsDir 'project_trackers_week1_to_week6_preview'
+$outputPptx = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_7.pptx'
+$outputPdf = Join-Path $docsDir 'Project_Trackers_Week_1_to_Week_7.pdf'
+$previewDir = Join-Path $docsDir 'project_trackers_week1_to_week7_preview'
 New-Item -ItemType Directory -Path $previewDir -Force | Out-Null
 
 $powerPoint = $null

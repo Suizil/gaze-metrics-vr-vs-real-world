@@ -91,9 +91,23 @@ This is a specification-based approximation rather than recording-specific calib
 - Device labels are used as a sanity-check reference only, not as manual ground truth.
 - Raw I-VT at 90 degrees per second currently gives the strongest participant-level balanced accuracy, but the moderate pooled kappa and class imbalance prevent automatic parameter freezing.
 
+## Week 7 Event and Metric Semantics
+
+- Raw I-VT at 90 degrees per second is labelled `candidate_primary`; raw 60 degrees per second is labelled `sensitivity`.
+- The detector remains provisional because no explicit supervisor freeze decision is recorded.
+- Velocity belongs to the interval ending at the current sample.
+- Event geometry retains both endpoints, but event peak velocity uses only intervals classified inside that event.
+- Week 5 event-count sensitivity remains a valid prototype output; Week 5 event-level peak velocity is not reused for Week 7 main-sequence analysis.
+- Fixation dispersion is spherical RMS angular radius around a unit-vector centroid, with p95 and maximum radius also retained.
+- Saccade amplitude is great-circle start-to-end distance; path efficiency is amplitude divided by within-event path length.
+- Saccade direction uses a local tangent convention: 0 degrees right, 90 degrees up.
+- Direction entropy uses eight 45-degree bins and remains exploratory.
+- Main-sequence fits are computed per participant, not pooled across events as independent observations.
+- Events above 1000 degrees per second remain in the event table; the value defines a transparent quality-restricted diagnostic fit, not a physiological exclusion rule.
+
 ## Current Interpretation Boundary
 
-Week 5 event tables and Week 6 validation tables are detector diagnostics. They must not be used to claim that one condition has more fixations, more saccades, faster saccades, or different visual behaviour.
+Week 5 event tables, Week 6 validation tables and Week 7 core metrics are diagnostics. They must not be used to claim that one condition has more fixations, more saccades, faster saccades, or different visual behaviour.
 
 A behavioural comparison requires:
 
@@ -112,3 +126,5 @@ A behavioural comparison requires:
 5. Detector output varies across plausible thresholds.
 6. The available sampling rates are too low for reliable microsaccade analysis.
 7. Participant pairing and task-phase alignment still require supervisor confirmation.
+8. F2F P3 contains a very high proportion of candidate saccades above the Week 7 peak-velocity quality flag.
+9. Direction entropy depends on binning and the provisional coordinate-axis interpretation.

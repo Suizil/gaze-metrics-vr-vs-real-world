@@ -110,14 +110,34 @@ Supervisor decisions required:
 - Whether a small manually annotated subset is needed before parameter freezing.
 - Whether P2 should remain in the primary model with quality covariates and a leave-one-participant-out sensitivity analysis.
 
-## Weeks 7-12 Roadmap
+## Week 7: Core Metrics and Main Sequence
 
-### Week 7: Core Metrics
+Completed:
 
-- Freeze metric definitions and units.
-- Compute fixation-duration distributions and dispersion.
-- Compute saccade amplitude, duration, and peak velocity.
-- Produce the first main-sequence diagnostic.
+- Implemented interval-aware I-VT events so velocity is assigned to its actual sample interval.
+- Prevented previous-interval velocity from leaking into the following event's peak velocity.
+- Computed fixation duration distributions and spherical RMS/p95/max dispersion.
+- Computed saccade amplitude, duration, rate, peak velocity, direction entropy, circular concentration and path efficiency.
+- Produced participant-level peak-amplitude and duration-amplitude main-sequence diagnostics.
+- Retained raw 90 degrees per second as `candidate_primary` and raw 60 degrees per second as `sensitivity`.
+- Added six focused unit tests and a read-only Week 7 output validator.
+
+Key outcome:
+
+- The pipeline produced 18,899 events across two thresholds, 16 recording summaries and 32 main-sequence rows.
+- Quality-restricted main-sequence R-squared ranges from 0.812 to 0.896 for AR and 0.147 to 0.639 for F2F.
+- At 90 degrees per second, the proportion of saccade candidates above the 1000 degrees-per-second quality flag is 0.14%-4.26% for AR and 7.45%-68.71% for F2F.
+- Moving from 60 to 90 degrees per second changes F2F saccade counts by -8.8% to -47.7% and median amplitude by +25.2% to +97.2%.
+- These results strengthen the signal-quality concern and do not establish a condition effect.
+
+Supervisor decisions required:
+
+- Whether raw I-VT at 90 degrees per second can now be frozen as primary.
+- Whether a manually reviewed high-velocity subset should define an artefact rule.
+- Whether P2-P5 have comparable task phases in both conditions.
+- Whether Week 8 should prioritise RQA or MultiMatch.
+
+## Weeks 8-12 Roadmap
 
 ### Week 8: Scanpath Metrics
 

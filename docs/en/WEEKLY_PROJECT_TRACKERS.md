@@ -1,4 +1,4 @@
-# Project Trackers: Weeks 1-6
+# Project Trackers: Weeks 1-7
 
 The `Meeting Agenda` section is intentionally left blank on every tracker.
 
@@ -196,3 +196,39 @@ The `Meeting Agenda` section is intentionally left blank on every tracker.
 - Dikablis automated labels are a sanity-check reference rather than manual ground truth; pooled kappa is only moderate.
 - Median-3 reduces F2F p99 speed by 12.8%-43.2%, compared with 1.0%-2.8% for AR, so adopting it by default could create asymmetric preprocessing.
 - Parameters remain unfrozen, F2F angles remain specification-based approximations, and no AR/F2F behavioural comparison has started.
+
+## Week 7 - Core Metrics and Main-Sequence Diagnostics
+
+### Key milestone status
+
+| Key milestone | Status | Status note |
+|---|---|---|
+| Project Topic & High-Level Scope | Completed | Scope remains stable |
+| Problem Analysis | Completed | Event interval semantics corrected |
+| Research Insight | On track | Core and advanced metric choices defended |
+| Research Contribution | Not started | No formal condition comparison |
+| Design and Implementation | On track | Week 7 metric layer completed |
+| Evaluation | Issues | F2F high-velocity quality concerns remain |
+| Reflection | On track | Weekly design rationale documented |
+| Dissertation | On track | Terminology and code guide written |
+
+### Completed Activities This week
+
+- Implemented interval-aware I-VT and corrected event peak-velocity ownership.
+- Computed fixation duration/dispersion and saccade amplitude/duration/rate/peak velocity/direction metrics.
+- Produced participant-level all-event and quality-restricted main-sequence diagnostics.
+- Ran all eight recordings at candidate-primary 90 deg/s and sensitivity 60 deg/s.
+- Added six focused tests, a real-output validator, and a Week 1-7 design review.
+
+### Upcoming Activities - Next week
+
+- Obtain an explicit detector-freeze and task-phase decision from the supervisor.
+- Prioritise angular-threshold RQA if task alignment remains uncertain.
+- Add MultiMatch only after comparable phases and spatial interpretation are confirmed.
+
+### Issues, Risks and Concerns
+
+- F2F P3 has 68.71% of 90 deg/s saccade candidates above the 1000 deg/s quality flag.
+- F2F main-sequence diagnostics are weaker and more participant-variable than AR diagnostics.
+- Threshold changes materially alter F2F event counts and amplitude distributions.
+- Week 7 values remain descriptive diagnostics, not evidence of a behavioural condition effect.
