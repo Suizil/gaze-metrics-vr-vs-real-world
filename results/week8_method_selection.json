@@ -1,0 +1,17 @@
+{
+  "selected_primary_method": "RQA",
+  "secondary_exploratory_method": "MultiMatch",
+  "selection_basis": [
+    "RQA has a direct human eye-movement validation paper.",
+    "RQA characterises each independent participant window without inventing participant pairs.",
+    "MultiMatch was implemented with the standard package, but its cross-condition interpretation requires matched task phases and a shared spatial frame.",
+    "Threshold stability and eligible-unit counts are reported rather than using apparent condition separation as a selection criterion."
+  ],
+  "rqa_primary_eligible_windows": 56,
+  "rqa_primary_possible_windows": 56,
+  "rqa_median_metric_spearman_90_vs_60": 0.799133,
+  "multimatch_primary_eligible_comparisons": 196,
+  "multimatch_primary_possible_comparisons": 196,
+  "multimatch_median_metric_spearman_90_vs_60": 0.75337,
+  "inference_status": "method_evaluation_no_condition_effect_inference"
+}

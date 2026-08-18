@@ -232,3 +232,45 @@ The `Meeting Agenda` section is intentionally left blank on every tracker.
 - F2F main-sequence diagnostics are weaker and more participant-variable than AR diagnostics.
 - Threshold changes materially alter F2F event counts and amplitude distributions.
 - Week 7 values remain descriptive diagnostics, not evidence of a behavioural condition effect.
+
+## Week 8 - Detector Freeze and Scanpath Method Evaluation
+
+### Key milestone status
+
+| Key milestone | Status | Status note |
+|---|---|---|
+| Project Topic & High-Level Scope | Completed | Region-free comparison scope stable |
+| Problem Analysis | Completed | Unpaired design and velocity boundary recorded |
+| Research Insight | On track | Human-eye RQA and MultiMatch evaluated |
+| Research Contribution | Not started | No formal condition-effect claim |
+| Design and Implementation | On track | Week 8 method layer completed |
+| Evaluation | On track | Threshold stability and quality review reported |
+| Reflection | On track | Method choice defended against alternatives |
+| Dissertation | On track | Week 8 methods and limits documented |
+
+### Completed Activities This week
+
+- Froze raw I-VT at 90 deg/s and retained raw 60 deg/s as sensitivity.
+- Recorded that AR and F2F P2-P5 are independent participants and must not be paired by ID.
+- Implemented RQA with angular-radius sensitivity and shuffled-order baselines.
+- Implemented standard five-dimensional MultiMatch with `multimatch-gaze 0.1.3`.
+- Evaluated 56 primary RQA windows and 196 primary MultiMatch comparisons over seven complete shared windows.
+- Replaced the 1000 deg/s diagnostic with a 700 deg/s physiological quality flag.
+- Built and numerically reviewed a 16-event F2F high-velocity packet.
+- Recomputed main-sequence diagnostics with a 700 deg/s quality restriction.
+- Added seven focused tests and a complete Week 8 output validator.
+
+### Upcoming Activities - Next week
+
+- Define an unpaired participant-level descriptive comparison strategy.
+- Decide which quality variables can be reported without overfitting eight participants.
+- Seek genuine task-phase annotations before interpreting cross-condition MultiMatch scores.
+- Complete scene-video checks for the 16 high-velocity review timestamps if feasible.
+
+### Issues, Risks and Concerns
+
+- F2F P3 has 73.36% of frozen-primary saccade candidates above 700 deg/s.
+- Ordinal 30-second windows are method-evaluation units, not matched tasks.
+- MultiMatch vector and length scores show near-ceiling behaviour across scopes.
+- F2F angular coordinates remain specification-based rather than recording-calibrated.
+- Four independent participants per condition are insufficient for event-level inferential claims.

@@ -1,0 +1,10 @@
+﻿method,metric,primary_available_units,sensitivity_available_units,matched_units,spearman_90_vs_60,median_absolute_change,project_role,selection_reason
+RQA,recurrence_rate_pct,56,56,56,0.899605,1.096461,selected_primary_scanpath_structure,Human-eye validated and does not require participant or task-phase pairing
+RQA,determinism_pct,56,56,56,0.743627,4.046613,selected_primary_scanpath_structure,Human-eye validated and does not require participant or task-phase pairing
+RQA,laminarity_pct,56,56,56,0.766891,5.422336,selected_primary_scanpath_structure,Human-eye validated and does not require participant or task-phase pairing
+RQA,corm_pct,56,56,56,0.831374,1.498557,selected_primary_scanpath_structure,Human-eye validated and does not require participant or task-phase pairing
+MultiMatch,vector_similarity,196,196,196,0.799635,0.002477,exploratory_similarity_only,"Standard implementation works, but cross-condition meaning requires shared task phases and spatial reference"
+MultiMatch,direction_similarity,196,196,196,0.693678,0.039743,exploratory_similarity_only,"Standard implementation works, but cross-condition meaning requires shared task phases and spatial reference"
+MultiMatch,length_similarity,196,196,196,0.75337,0.003806,exploratory_similarity_only,"Standard implementation works, but cross-condition meaning requires shared task phases and spatial reference"
+MultiMatch,position_similarity,196,196,196,0.911669,0.007842,exploratory_similarity_only,"Standard implementation works, but cross-condition meaning requires shared task phases and spatial reference"
+MultiMatch,duration_similarity,196,196,196,0.522813,0.060078,exploratory_similarity_only,"Standard implementation works, but cross-condition meaning requires shared task phases and spatial reference"

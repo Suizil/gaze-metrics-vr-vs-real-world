@@ -1,0 +1,27 @@
+{
+  "detector": {
+    "primary": "raw I-VT 90 deg/s",
+    "status": "frozen with supervisor approval",
+    "sensitivity": "raw I-VT 60 deg/s"
+  },
+  "high_velocity_review": {
+    "previous_limit_deg_s": 1000.0,
+    "week8_review_threshold_deg_s": 700.0,
+    "decision": "Treat events above the human saturation range as signal-quality flags, not normal human saccades.",
+    "automatic_exclusion": false
+  },
+  "participant_design": {
+    "paired": false,
+    "decision": "AR and F2F P2-P5 labels do not identify the same people.",
+    "analysis_unit": "ordinal_30s_windows_for_method_evaluation_not_task_phases",
+    "paired_tests_allowed": false
+  },
+  "scanpath_methods": {
+    "implemented": [
+      "RQA",
+      "MultiMatch"
+    ],
+    "selected_primary": "RQA",
+    "secondary": "MultiMatch exploratory until task and spatial alignment are available"
+  }
+}

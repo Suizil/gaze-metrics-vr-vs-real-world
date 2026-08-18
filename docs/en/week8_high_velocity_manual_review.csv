@@ -1,0 +1,17 @@
+event_id,participant_id,manual_numeric_assessment,evidence,scene_video_status,disposition
+F2F_P2_W7_IVT_90_00457,P2,borderline_unresolved_at_50_hz,"14.0 deg in one 20 ms interval; peak 700.1 deg/s; straight path",pending_timestamp_review,retain_with_quality_flag
+F2F_P2_W7_IVT_90_00162,P2,likely_tracking_or_coordinate_artifact,"22.0 deg net in 40 ms; peak 965.0 deg/s; path efficiency 0.69",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P2_W7_IVT_90_00122,P2,clear_signal_artifact,"Peak 2709.7 deg/s; path efficiency 0.05; approximately 1005 px vertical range",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P2_W7_IVT_90_00803,P2,clear_signal_artifact,"Peak 919.2 deg/s over 280 ms; path efficiency 0.06 indicates repeated reversals",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P3_W7_IVT_90_00915,P3,likely_tracking_or_coordinate_artifact,"Only 5.3 deg net displacement but path efficiency 0.16 and peak 701.4 deg/s",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P3_W7_IVT_90_00429,P3,clear_signal_artifact,"23.0 deg in one 20 ms interval; peak 1150.9 deg/s",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P3_W7_IVT_90_00693,P3,clear_signal_artifact,"96.0 deg net in 40 ms; peak 5763.5 deg/s; near full-frame jump",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P3_W7_IVT_90_00913,P3,clear_signal_artifact,"Peak 1140.8 deg/s; path efficiency 0.19 over 260 ms",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P4_W7_IVT_90_01231,P4,borderline_unresolved_at_50_hz,"14.1 deg in one 20 ms interval; peak 704.1 deg/s; straight path",pending_timestamp_review,retain_with_quality_flag
+F2F_P4_W7_IVT_90_01640,P4,clear_signal_artifact,"Peak 1274.3 deg/s; path efficiency 0.44 over 120 ms",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P4_W7_IVT_90_01007,P4,clear_signal_artifact,"Peak 4426.4 deg/s; path efficiency 0.21; more than 1100 px horizontal range",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P4_W7_IVT_90_00038,P4,clear_signal_artifact,"Peak 1124.5 deg/s; 43.0 deg net displacement over 160 ms",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P5_W7_IVT_90_00551,P5,coherent_large_shift_requires_video,"49.2 deg net over 140 ms; path efficiency 0.99; peak 705.0 deg/s",pending_timestamp_review,retain_with_quality_flag
+F2F_P5_W7_IVT_90_00471,P5,clear_signal_artifact,"Peak 1811.1 deg/s; path efficiency 0.43",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P5_W7_IVT_90_00637,P5,clear_signal_artifact,"Peak 5464.2 deg/s; path efficiency 0.11; near full-frame excursion",pending_timestamp_review,do_not_interpret_as_normal_human_saccade
+F2F_P5_W7_IVT_90_00618,P5,clear_signal_artifact,"Peak 4336.1 deg/s; path efficiency 0.22; repeated large reversals",pending_timestamp_review,do_not_interpret_as_normal_human_saccade

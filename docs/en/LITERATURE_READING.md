@@ -1,6 +1,6 @@
 # Literature and Book Reading Inventory and Timeline
 
-**Status date: 28 July 2026**
+**Status date: 18 August 2026**
 
 ## Classification Rules
 
@@ -42,6 +42,20 @@ Holmqvist, K., et al. (2015). *Eye Tracking: A Comprehensive Guide to Methods an
 ### Technical material excluded from the academic count
 
 - *Ergoneers Dikablis Glasses 3 Quick Start Guide*: used to verify a 1920 × 1080 field camera, 116° horizontal field of view and 60° vertical field of view. This is a device document, not an academic paper.
+
+## Week 8 Targeted Consultation Record
+
+The following sources were selectively consulted for the implemented Week 8 decisions. They are not recorded as full-paper reads.
+
+1. Anderson, N. C., et al. (2013). *Recurrence quantification analysis of eye movements*. <https://doi.org/10.3758/s13428-012-0299-5>
+   - **Scope consulted:** Human eye-movement application, fixation-distance recurrence definition, recurrence/determinism/laminarity/CORM interpretation, line length and radius-selection sections.
+   - **Implementation use:** Supports human RQA, the 2-degree primary recurrence radius, 1-/3-degree sensitivity, and shuffled-order comparison.
+2. Dewhurst, R., et al. (2012). *It depends on how you look at it: Scanpath comparison in multiple dimensions with MultiMatch*. <https://doi.org/10.3758/s13428-012-0212-2>
+   - **Scope consulted:** Multi-dimensional scanpath comparison concept and the five similarity dimensions.
+   - **Implementation use:** Supports vector, direction, length, position and duration outputs.
+3. Wagner, A. S., et al. (2019). *multimatch-gaze: The MultiMatch algorithm for gaze path comparison in Python*. <https://doi.org/10.21105/joss.01525>
+   - **Scope consulted:** Software paper, API and standard implementation documentation.
+   - **Implementation use:** Supports using `multimatch-gaze 0.1.3` rather than creating a local approximation of MultiMatch.
 
 ## 2. Future Reading Timeline
 

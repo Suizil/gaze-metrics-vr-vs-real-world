@@ -1,0 +1,9 @@
+﻿participant_id,condition,velocity_threshold_deg_s,saccade_count,above_500_deg_s_count,above_500_deg_s_ratio,above_700_deg_s_count,above_700_deg_s_ratio,above_1000_deg_s_count,above_1000_deg_s_ratio,review_threshold_deg_s,review_threshold_basis
+P2,AR,90.0,533,91,0.170732,52,0.097561,18,0.033771,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P3,AR,90.0,710,28,0.039437,5,0.007042,1,0.001408,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P4,AR,90.0,728,139,0.190934,62,0.085165,31,0.042582,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P5,AR,90.0,635,91,0.143307,48,0.075591,20,0.031496,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P2,F2F,90.0,721,413,0.572816,315,0.436893,143,0.198336,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P3,F2F,90.0,882,661,0.749433,647,0.73356,606,0.687075,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P4,F2F,90.0,1060,187,0.176415,118,0.111321,79,0.074528,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
+P5,F2F,90.0,417,113,0.270983,95,0.227818,77,0.184652,700.0,human_saccadic_velocity_saturates_approximately_500_to_700_deg_s
