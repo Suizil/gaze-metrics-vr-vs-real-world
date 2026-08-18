@@ -4,7 +4,7 @@
 
 The project asks whether region-free gaze behaviour differs between an Augmented Reality condition and a Face-to-Face real-world condition, while distinguishing behavioural differences from hardware-induced differences in sampling, validity, coordinate representation, noise, and data loss.
 
-Participants P2-P5 appear in both conditions. They are treated as potentially paired, but participant matching and task-phase equivalence should be confirmed before paired inference.
+Participants P2-P5 appear in both conditions, but the supervisor confirmed that the AR and F2F labels refer to different people. The design is therefore unpaired. Task-phase equivalence is not available and cannot be inferred from shared participant labels or ordinal time alone.
 
 ## Week 1: Project and Dataset Audit
 
@@ -130,26 +130,48 @@ Key outcome:
 - Moving from 60 to 90 degrees per second changes F2F saccade counts by -8.8% to -47.7% and median amplitude by +25.2% to +97.2%.
 - These results strengthen the signal-quality concern and do not establish a condition effect.
 
-Supervisor decisions required:
+Supervisor decisions received after Week 7:
 
-- Whether raw I-VT at 90 degrees per second can now be frozen as primary.
-- Whether a manually reviewed high-velocity subset should define an artefact rule.
-- Whether P2-P5 have comparable task phases in both conditions.
-- Whether Week 8 should prioritise RQA or MultiMatch.
+- Freeze raw I-VT at 90 degrees per second and retain raw 60 degrees per second as sensitivity.
+- Treat extremely high velocities as physiologically questionable rather than normal human saccades.
+- Treat AR and F2F P2-P5 as different people and do not pair IDs across conditions.
+- Implement both RQA and MultiMatch, then select based on performance and methodological fit.
+
+## Week 8: Scanpath Method Evaluation and Design Freeze
+
+Completed:
+
+- Recorded raw I-VT 90 degrees per second as the frozen primary detector and 60 degrees per second as sensitivity.
+- Replaced the Week 7 1000-degrees-per-second diagnostic limit with a physiological review flag above 700 degrees per second.
+- Generated a deterministic 16-event F2F high-velocity review packet with sample traces and video timestamps.
+- Manually reviewed the numerical traces without deleting raw events.
+- Recomputed all-event and 700-degrees-per-second quality-restricted participant-level main sequences.
+- Implemented fixation-distance RQA with 2-degree primary and 1-/3-degree sensitivity radii.
+- Added shuffled-order baselines for RQA determinism, laminarity and CORM.
+- Implemented the five standard MultiMatch dimensions using `multimatch-gaze 0.1.3`.
+- Evaluated both methods on the seven complete 30-second windows shared by every recording without labelling them as task phases.
+- Added seven focused Week 8 tests and a read-only output validator.
+
+Key outcome:
+
+- All 56 primary RQA windows and 196 primary MultiMatch comparisons were computed.
+- Median metric-level 90/60-degrees-per-second stability is 0.799 for RQA and 0.753 for MultiMatch.
+- RQA recurrence is the most threshold-stable RQA measure (rho 0.900); MultiMatch duration is the least stable MultiMatch dimension (rho 0.523).
+- MultiMatch vector and length scores are near ceiling across comparison scopes, limiting discrimination without task alignment or justified simplification.
+- RQA is selected as the primary scanpath-structure method; MultiMatch remains exploratory.
+- F2F proportions above 700 degrees per second are 43.69% for P2, 73.36% for P3, 11.13% for P4 and 22.78% for P5.
+- Numerical review identifies 13 of 16 sampled F2F events as clear or likely artefacts; three remain unresolved or require scene-video confirmation.
+- No Week 8 value is interpreted as an AR-versus-F2F behavioural effect.
 
 ## Weeks 8-12 Roadmap
 
-### Week 8: Scanpath Metrics
-
-- Add fixation-centroid scanpath length and step distributions.
-- Add directional bias.
-- Add entropy or recurrence only if the core pipeline is stable.
-
 ### Week 9: Statistical Comparison
 
-- Confirm paired or unpaired design with the supervisor.
-- Use participant-level summaries and distribution-aware models.
-- Add temporal coverage, fragmentation, or related quality measures as covariates.
+- Use an explicitly unpaired participant-level design.
+- Treat the four participants per condition as the independent units; windows and events are nested observations, not extra participants.
+- Prioritise descriptive effect sizes and uncertainty because the demo sample is very small.
+- Add temporal coverage, fragmentation and high-velocity proportion as quality descriptors or covariates only if model complexity is supportable.
+- Keep MultiMatch cross-condition scores exploratory unless genuine task-phase annotations become available.
 
 ### Week 10: Robustness
 

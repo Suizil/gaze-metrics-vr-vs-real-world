@@ -6,7 +6,7 @@ The recordings were collected with different eye-tracking systems and expose gaz
 
 ## Current Status
 
-Work is complete through Week 7:
+Work is complete through Week 8:
 
 - Dataset audit for participants P2-P5 in both conditions.
 - Literature-guided selection of I-VT, I-DT, fixation, saccade, main-sequence, and scanpath metrics.
@@ -15,15 +15,16 @@ Work is complete through Week 7:
 - Week 5 angular-coordinate preparation, gap segmentation, I-VT/I-DT prototypes, and threshold sensitivity analysis.
 - Week 6 detector validation against Dikablis device labels, speed-tail diagnostics, and segment-aware median-3 sensitivity analysis.
 - Week 7 interval-aware fixation/saccade metrics and participant-level main-sequence diagnostics.
+- Week 8 supervisor-approved detector freeze, physiological velocity review, human-eye RQA, and standard MultiMatch evaluation.
 
-No final behavioural conclusion has been drawn. Raw I-VT at 90 degrees per second remains the leading provisional candidate, with raw 60 degrees per second retained as sensitivity output. Week 7 metrics expose major F2F peak-velocity and threshold-sensitivity concerns that must be resolved before inference.
+No final behavioural conclusion has been drawn. Raw I-VT at 90 degrees per second is frozen as the primary detector, with raw 60 degrees per second retained as sensitivity output. AR and F2F P2-P5 are independent participants and must not be paired by ID. Week 8 selects RQA as the primary scanpath-structure method and retains MultiMatch as exploratory output pending genuine task-phase and spatial alignment.
 
 ## Repository Contents
 
 ```text
 config/                       Pipeline configuration files
 docs/en/                      English project notes, decisions, and roadmap
-gaze_pipeline/                Week 4-7 pipeline implementations
+gaze_pipeline/                Week 4-8 pipeline implementations
 results/                      Compact, versioned result summaries only
 scripts/                      Output-validation and document helper scripts
 tests/                        Unit tests for loading, cleaning, resampling, and events
@@ -31,6 +32,7 @@ run_week4_v2.py               Authoritative Week 4 entry point
 run_week5.py                  Week 5 entry point
 run_week6.py                  Week 6 validation entry point
 run_week7.py                  Week 7 core-metric entry point
+run_week8.py                  Week 8 scanpath-method entry point
 requirements.txt              Python dependencies
 ```
 
@@ -88,6 +90,12 @@ Run Week 7 interval-aware core metrics and main-sequence diagnostics:
 python run_week7.py --config config/week7_config.json
 ```
 
+Run Week 8 scanpath-method evaluation and high-velocity review:
+
+```powershell
+python run_week8.py --config config/week8_config.json
+```
+
 Run all tests:
 
 ```powershell
@@ -101,6 +109,7 @@ python scripts/validate_week4_outputs.py
 python scripts/validate_week5_outputs.py
 python scripts/validate_week6_outputs.py
 python scripts/validate_week7_outputs.py
+python scripts/validate_week8_outputs.py
 ```
 
 ## Current Technical Decisions
@@ -114,11 +123,16 @@ python scripts/validate_week7_outputs.py
 - F2F angular mapping: rectilinear pinhole approximation, explicitly marked as non-recording-specific calibration.
 - I-VT sensitivity thresholds: 30, 60, and 90 degrees per second.
 - I-DT sensitivity thresholds: 1.0, 1.5, and 2.0 degrees.
-- Leading Week 6 I-VT candidate: raw angular data at 90 degrees per second; not yet frozen.
+- Primary detector: raw I-VT at 90 degrees per second, frozen with supervisor approval in Week 8.
+- Detector sensitivity setting: raw I-VT at 60 degrees per second.
 - Median-3 smoothing: retained as a sensitivity transform, not accepted as default processing.
 - Week 7 event velocity: assigned to the interval ending at the current sample; boundary-sample velocity is excluded from event peak velocity.
 - Week 7 core metrics: spherical fixation dispersion; saccade amplitude, duration, rate, peak velocity, direction entropy and path efficiency; participant-level main sequence.
-- Week 5-7 outputs are method diagnostics, not evidence of a condition effect.
+- Physiological high-velocity review threshold: above 700 degrees per second is quality flagged, not silently deleted.
+- Participant design: AR and F2F P2-P5 are independent groups, not paired observations.
+- Scanpath structure: RQA primary with 2-degree radius; 1- and 3-degree radius sensitivity.
+- Scanpath similarity: MultiMatch exploratory, using `multimatch-gaze 0.1.3` without simplification.
+- Week 5-8 outputs are method diagnostics, not evidence of a condition effect.
 
 ## Selected Quality Findings
 
@@ -137,12 +151,13 @@ F2F P2 is particularly fragmented, with 1,339 valid segments and a median segmen
 
 In Week 6, raw I-VT at 90 degrees per second achieved a participant-macro balanced accuracy of 0.895 against usable Dikablis device labels. Median-3 smoothing reduced F2F p99 angular speeds by 12.8%-43.2%, compared with only 1.0%-2.8% for AR, so smoothing is not adopted by default.
 
-In Week 7, quality-restricted participant-level main-sequence R-squared values were 0.812-0.896 for AR and 0.147-0.639 for F2F. At the 90 degrees-per-second candidate setting, 68.71% of F2F P3 saccade candidates exceeded the transparent 1000 degrees-per-second quality flag. These are signal-quality diagnostics, not behavioural findings.
+In Week 7, the provisional 1000-degrees-per-second diagnostic exposed severe F2F speed tails. Week 8 replaces that value with a physiologically motivated review flag above 700 degrees per second. At the frozen 90-degrees-per-second detector, 73.36% of F2F P3 saccade candidates exceed 700 degrees per second. A 16-event numerical review found 13 clear or likely artefacts and three unresolved or coherent boundary cases requiring video confirmation.
+
+Week 8 computed 56/56 primary RQA windows and 196/196 primary MultiMatch comparisons over the seven complete 30-second windows shared by every recording. Median metric-level 90/60-degrees-per-second stability is 0.799 for RQA and 0.753 for MultiMatch. RQA is selected as primary because it is validated for human fixation sequences and does not require invented participant pairs; MultiMatch remains exploratory.
 
 ## Planned Work
 
-- Week 8: add selected scanpath metrics.
-- Week 9: run paired statistical comparisons and quality-covariate models.
+- Week 9: define an unpaired, participant-level descriptive comparison and quality-covariate strategy; do not treat windows or events as independent participants.
 - Week 10: conduct robustness and sensitivity analyses.
 - Week 11: prepare figures, methods, and results chapters.
 - Week 12: final verification, limitations, and submission package.

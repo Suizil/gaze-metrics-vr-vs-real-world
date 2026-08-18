@@ -62,8 +62,9 @@ This is a specification-based approximation rather than recording-specific calib
 ### I-VT
 
 - Sensitivity thresholds: 30, 60, and 90 degrees per second.
-- Leading Week 6 candidate: raw angular data at 90 degrees per second.
-- Parameter status: not frozen pending supervisor review.
+- Frozen primary setting: raw angular data at 90 degrees per second.
+- Retained sensitivity setting: raw angular data at 60 degrees per second.
+- Parameter status: frozen with supervisor approval in Week 8.
 - Minimum fixation duration: 100 ms.
 - Minimum saccade duration: 20 ms.
 - Strength: directly supports saccade amplitude, peak velocity, and main-sequence analysis.
@@ -89,12 +90,12 @@ This is a specification-based approximation rather than recording-specific calib
 - Left/right Dikablis fixation and saccade flags are combined conservatively.
 - Binocular disagreements, within-eye conflicts, and unlabelled samples are excluded.
 - Device labels are used as a sanity-check reference only, not as manual ground truth.
-- Raw I-VT at 90 degrees per second currently gives the strongest participant-level balanced accuracy, but the moderate pooled kappa and class imbalance prevent automatic parameter freezing.
+- Raw I-VT at 90 degrees per second gave the strongest participant-level balanced accuracy. Week 8 records the supervisor's explicit freeze decision while retaining 60 degrees per second for sensitivity because Dikablis labels are not manual ground truth.
 
 ## Week 7 Event and Metric Semantics
 
 - Raw I-VT at 90 degrees per second is labelled `candidate_primary`; raw 60 degrees per second is labelled `sensitivity`.
-- The detector remains provisional because no explicit supervisor freeze decision is recorded.
+- These labels preserve the historical Week 7 output. Week 8 supersedes the parameter status: 90 degrees per second is frozen primary and 60 degrees per second is sensitivity.
 - Velocity belongs to the interval ending at the current sample.
 - Event geometry retains both endpoints, but event peak velocity uses only intervals classified inside that event.
 - Week 5 event-count sensitivity remains a valid prototype output; Week 5 event-level peak velocity is not reused for Week 7 main-sequence analysis.
@@ -103,7 +104,19 @@ This is a specification-based approximation rather than recording-specific calib
 - Saccade direction uses a local tangent convention: 0 degrees right, 90 degrees up.
 - Direction entropy uses eight 45-degree bins and remains exploratory.
 - Main-sequence fits are computed per participant, not pooled across events as independent observations.
-- Events above 1000 degrees per second remain in the event table; the value defines a transparent quality-restricted diagnostic fit, not a physiological exclusion rule.
+- Events above 1000 degrees per second remain in the historical Week 7 event table. Week 8 no longer treats 1000 degrees per second as an acceptable human quality boundary.
+
+## Week 8 Supervisor Decisions and Scanpath Methods
+
+- Raw I-VT 90 degrees per second is frozen as primary; raw 60 degrees per second remains sensitivity.
+- AR and F2F P2-P5 are different people. Participant IDs must never be paired across conditions.
+- The first seven complete 30-second windows shared by every recording are used only for method coverage and sensitivity. They are not labelled as task phases.
+- Events above 700 degrees per second are physiologically questionable quality flags. The value is not an automatic deletion rule because 50 Hz sampling and scene-camera motion complicate peak-velocity interpretation.
+- Main-sequence diagnostics are recomputed with a peak-velocity restriction of 700 degrees per second while all-event fits remain available.
+- RQA uses fixation-distance recurrence with a 2-degree primary radius, 1- and 3-degree sensitivity radii, minimum line length two, and 20 shuffled-order baselines.
+- RQA is directly supported for human fixation sequences by Anderson et al. (2013), not restricted to animal research.
+- MultiMatch uses the standard `multimatch-gaze 0.1.3` implementation on a shared angular canvas with no simplification.
+- RQA is selected as the primary scanpath-structure method. MultiMatch remains exploratory until shared task phases and spatial meaning are available.
 
 ## Current Interpretation Boundary
 
@@ -111,7 +124,8 @@ Week 5 event tables, Week 6 validation tables and Week 7 core metrics are diagno
 
 A behavioural comparison requires:
 
-- confirmation of participant pairing and comparable task phases;
+- an explicitly unpaired participant-level design;
+- genuine comparable task-phase annotations rather than ordinal-window assumptions;
 - stronger validation of the shared angular representation;
 - a documented event-parameter choice;
 - inspection of extreme velocities and tracking jumps;
@@ -123,8 +137,8 @@ A behavioural comparison requires:
 2. F2F uses device specifications rather than recording-specific calibration.
 3. F2F P2 and P5 lose substantial angular coverage after frame-bound checks.
 4. F2F P2 is severely fragmented.
-5. Detector output varies across plausible thresholds.
+5. Detector output varies across plausible thresholds, so 60 degrees per second remains mandatory sensitivity output.
 6. The available sampling rates are too low for reliable microsaccade analysis.
-7. Participant pairing and task-phase alignment still require supervisor confirmation.
-8. F2F P3 contains a very high proportion of candidate saccades above the Week 7 peak-velocity quality flag.
+7. Participant pairing is resolved as false; task-phase equivalence remains unavailable.
+8. F2F P3 contains a very high proportion of candidates above the Week 8 700-degrees-per-second physiological quality flag.
 9. Direction entropy depends on binning and the provisional coordinate-axis interpretation.

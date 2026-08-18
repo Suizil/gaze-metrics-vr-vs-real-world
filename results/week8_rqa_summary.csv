@@ -1,0 +1,5 @@
+﻿condition,analysis_role,velocity_threshold_deg_s,radius_deg,window_count,fixation_count_median,recurrence_rate_median_pct,determinism_median_pct,laminarity_median_pct,corm_median_pct,determinism_above_shuffle_median_pct_points,laminarity_above_shuffle_median_pct_points,interpretation_status
+AR,frozen_primary,90.0,2.0,28,42.0,5.719091,20.526316,21.058802,31.299014,12.055921,4.147619,method_evaluation_no_condition_effect_inference
+F2F,frozen_primary,90.0,2.0,28,32.0,13.654971,43.358396,53.0,31.485042,10.257936,9.704185,method_evaluation_no_condition_effect_inference
+AR,sensitivity,60.0,2.0,28,45.5,7.093413,20.204082,32.394936,31.421243,8.197697,11.558442,method_evaluation_no_condition_effect_inference
+F2F,sensitivity,60.0,2.0,28,33.0,14.348659,35.151515,48.888889,30.865113,7.62987,13.9848,method_evaluation_no_condition_effect_inference

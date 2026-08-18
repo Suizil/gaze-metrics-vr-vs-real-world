@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-08-18T05:44:09.624565+00:00",
+  "pipeline_stage": "week8_scanpath_method_evaluation",
+  "config": {
+    "week7_event_path": "derived_data/week7/ivt_events.csv",
+    "angular_input_root": "derived_data/week5/angular_samples",
+    "raw_data_root": "Sui Li Demo Data",
+    "output_root": "derived_data/week8",
+    "frozen_velocity_threshold_deg_s": 90.0,
+    "sensitivity_velocity_threshold_deg_s": 60.0,
+    "physiological_review_threshold_deg_s": 700.0,
+    "window_duration_s": 30.0,
+    "window_count": 7,
+    "minimum_fixations_per_window": 5,
+    "rqa_radii_deg": [
+      2.0,
+      1.0,
+      3.0
+    ],
+    "rqa_primary_radius_deg": 2.0,
+    "rqa_minimum_line_length": 2,
+    "rqa_shuffle_count": 20,
+    "random_seed": 20260818,
+    "multimatch_canvas_width_deg": 120.0,
+    "multimatch_canvas_height_deg": 120.0,
+    "high_velocity_review_events_per_participant": 4,
+    "main_sequence_min_saccades": 10,
+    "detector_status": "frozen_supervisor_approved_raw_ivt_90_deg_s",
+    "participant_design": "independent_groups_not_paired_by_participant_id",
+    "window_design": "ordinal_30s_windows_for_method_evaluation_not_task_phases",
+    "interpretation_status": "method_evaluation_no_condition_effect_inference"
+  },
+  "input_event_count": 18899,
+  "rqa_row_count": 336,
+  "multimatch_row_count": 392,
+  "high_velocity_summary_row_count": 8,
+  "high_velocity_review_event_count": 16,
+  "high_velocity_trace_row_count": 257,
+  "method_evaluation_row_count": 9,
+  "rqa_summary_row_count": 4,
+  "multimatch_summary_row_count": 6,
+  "main_sequence_reassessment_row_count": 32,
+  "generated_files": [
+    "rqa_window_metrics.csv",
+    "multimatch_window_comparisons.csv",
+    "high_velocity_summary.csv",
+    "high_velocity_review_sample.csv",
+    "high_velocity_review_traces.csv",
+    "method_evaluation.csv",
+    "rqa_summary.csv",
+    "multimatch_summary.csv",
+    "main_sequence_quality_reassessment.csv",
+    "method_selection.json",
+    "supervisor_decisions.json"
+  ],
+  "method_decisions": {
+    "detector": {
+      "primary": "raw I-VT 90 deg/s",
+      "status": "frozen with supervisor approval",
+      "sensitivity": "raw I-VT 60 deg/s"
+    },
+    "high_velocity_review": {
+      "previous_limit_deg_s": 1000.0,
+      "week8_review_threshold_deg_s": 700.0,
+      "decision": "Treat events above the human saturation range as signal-quality flags, not normal human saccades.",
+      "automatic_exclusion": false
+    },
+    "participant_design": {
+      "paired": false,
+      "decision": "AR and F2F P2-P5 labels do not identify the same people.",
+      "analysis_unit": "ordinal_30s_windows_for_method_evaluation_not_task_phases",
+      "paired_tests_allowed": false
+    },
+    "scanpath_methods": {
+      "implemented": [
+        "RQA",
+        "MultiMatch"
+      ],
+      "selected_primary": "RQA",
+      "secondary": "MultiMatch exploratory until task and spatial alignment are available"
+    }
+  },
+  "important_limits": [
+    "Ordinal windows are not task phases and are not paired observations.",
+    "F2F angles remain specification-based and AR axes remain provisional.",
+    "The 50 Hz common rate under-resolves short-event peak velocity.",
+    "High-velocity flags require scene-video confirmation before event exclusion.",
+    "No AR-versus-F2F condition-effect inference is performed in Week 8."
+  ]
+}
