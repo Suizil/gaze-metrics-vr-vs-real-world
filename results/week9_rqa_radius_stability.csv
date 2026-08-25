@@ -1,0 +1,13 @@
+rqa_metric,radius_a_deg,radius_b_deg,matched_participant_units,spearman,median_absolute_change_pct_points,minimum_required_spearman,stability_gate
+recurrence_rate_pct,1.0,2.0,8,0.880952,4.450182,0.8,pass
+recurrence_rate_pct,1.0,3.0,8,0.928571,11.368732,0.8,pass
+recurrence_rate_pct,2.0,3.0,8,0.952381,7.010876,0.8,pass
+determinism_pct,1.0,2.0,8,0.710285,17.47746,0.8,review
+determinism_pct,1.0,3.0,8,0.710285,31.093639,0.8,review
+determinism_pct,2.0,3.0,8,0.952381,13.918129,0.8,pass
+laminarity_pct,1.0,2.0,8,0.786387,22.005772,0.8,review
+laminarity_pct,1.0,3.0,8,0.849805,37.315787,0.8,pass
+laminarity_pct,2.0,3.0,8,0.928571,10.759752,0.8,pass
+corm_pct,1.0,2.0,8,0.809524,3.686788,0.8,pass
+corm_pct,1.0,3.0,8,0.309524,6.532457,0.8,review
+corm_pct,2.0,3.0,8,0.785714,1.393766,0.8,review

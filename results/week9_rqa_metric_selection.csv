@@ -1,0 +1,5 @@
+rqa_metric,participant_completeness,detector_spearman_90_vs_60,minimum_radius_pair_spearman,interpretability,technical_gates_pass,project_role,selection_reason,supervisor_status
+recurrence_rate_pct,1.0,0.899605,0.880952,high,true,primary_supervisor_approved,Highest detector stability and clearest spatial-return interpretation; approved by supervisor.,approved_2026-08-25
+determinism_pct,1.0,0.743627,0.710285,medium,false,supporting_rqa_metric,"Retained to describe temporal recurrence structure, but not used as the headline RQA outcome.",retained_supporting
+laminarity_pct,1.0,0.766891,0.786387,medium,false,supporting_rqa_metric,"Retained to describe temporal recurrence structure, but not used as the headline RQA outcome.",retained_supporting
+corm_pct,1.0,0.831374,0.309524,lower,false,supporting_rqa_metric,"Retained to describe temporal recurrence structure, but not used as the headline RQA outcome.",retained_supporting

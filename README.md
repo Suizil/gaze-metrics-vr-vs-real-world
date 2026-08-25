@@ -155,11 +155,13 @@ In Week 7, the provisional 1000-degrees-per-second diagnostic exposed severe F2F
 
 Week 8 computed 56/56 primary RQA windows and 196/196 primary MultiMatch comparisons over the seven complete 30-second windows shared by every recording. Median metric-level 90/60-degrees-per-second stability is 0.799 for RQA and 0.753 for MultiMatch. RQA is selected as primary because it is validated for human fixation sequences and does not require invented participant pairs; MultiMatch remains exploratory.
 
+Week 9 defines success as reproducible participant-level evidence rather than statistical significance. It creates one summary for each of the eight independent condition-by-participant recordings, reports eight unpaired descriptive contrasts, and checks every outcome against three signal-quality descriptors. Recurrence is now the supervisor-approved primary RQA metric: its Week 8 detector stability is 0.900 and its minimum participant-level rank stability across 1-, 2- and 3-degree radii is 0.881. The 2-degree primary radius with 1-/3-degree sensitivity is frozen. Recurrence nevertheless triggers strong quality-association flags, so the first AR/F2F contrasts remain preliminary method and confounding diagnostics.
+
 ## Planned Work
 
-- Week 9: define an unpaired, participant-level descriptive comparison and quality-covariate strategy; do not treat windows or events as independent participants.
+- Week 9: completed the unpaired participant-level descriptive comparison, success criteria, metric-selection rules and quality-association diagnostics.
 - Week 10: conduct robustness and sensitivity analyses.
 - Week 11: prepare figures, methods, and results chapters.
 - Week 12: final verification, limitations, and submission package.
 
-See [Project Progress](docs/en/PROJECT_PROGRESS.md) and [Method Decisions](docs/en/METHOD_DECISIONS.md) for more detail.
+See [Week 9 Report](docs/en/WEEK9_SUCCESS_SELECTION_AND_DESCRIPTIVE_COMPARISON.md), [Project Progress](docs/en/PROJECT_PROGRESS.md) and [Method Decisions](docs/en/METHOD_DECISIONS.md) for more detail.
