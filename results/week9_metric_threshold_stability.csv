@@ -1,0 +1,9 @@
+metric_id,metric_label,matched_participant_units,spearman_90_vs_60,median_absolute_change,minimum_required_spearman,stability_gate,interpretation
+fixation_duration_median_ms,Median fixation duration,8,0.945472,30.0,0.8,pass,"Project screening criterion, not a universal validity threshold."
+fixation_dispersion_median_deg,Median fixation RMS dispersion,8,0.97619,0.139611,0.8,pass,"Project screening criterion, not a universal validity threshold."
+saccade_amplitude_median_deg,Median saccade amplitude,8,0.97619,1.398107,0.8,pass,"Project screening criterion, not a universal validity threshold."
+saccade_rate_per_valid_min,Saccade rate per valid minute,8,0.904762,45.175105,0.8,pass,"Project screening criterion, not a universal validity threshold."
+saccade_direction_entropy_normalized,Normalized saccade direction entropy,8,0.97619,0.006544,0.8,pass,"Project screening criterion, not a universal validity threshold."
+restricted_peak_velocity_median_deg_s,Median saccade peak velocity at or below 700 deg/s,8,0.904762,54.136079,0.8,pass,"Project screening criterion, not a universal validity threshold."
+main_sequence_log10_slope_restricted,Restricted main-sequence log-log slope,8,0.904762,0.045106,0.8,pass,"Project screening criterion, not a universal validity threshold."
+rqa_recurrence_median_pct,Median RQA recurrence rate,8,1.0,1.045283,0.8,pass,"Project screening criterion, not a universal validity threshold."

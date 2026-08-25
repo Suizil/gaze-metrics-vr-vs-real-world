@@ -118,6 +118,19 @@ This is a specification-based approximation rather than recording-specific calib
 - MultiMatch uses the standard `multimatch-gaze 0.1.3` implementation on a shared angular canvas with no simplification.
 - RQA is selected as the primary scanpath-structure method. MultiMatch remains exploratory until shared task phases and spatial meaning are available.
 
+## Week 9 Success and Selection Criteria
+
+- Project success is defined by reproducibility, valid independent units, complete participant summaries, parameter-sensitivity reporting and explicit interpretation limits. It does not require a statistically significant condition difference.
+- The condition-by-participant recording is the statistical unit. There are four independent units per condition; windows and events are nested observations.
+- Recurrence rate is frozen as the primary RQA metric with supervisor approval. Determinism, laminarity and CORM remain supporting measures.
+- The supervisor-approved RQA radius design is 2 degrees primary with mandatory 1- and 3-degree sensitivity results.
+- The project screening gates are complete participant coverage, detector-threshold Spearman rho of at least 0.80 and, for RQA, radius Spearman rho of at least 0.80. These are transparent project criteria, not universal validity standards.
+- Metric selection is ordered by scientific relevance, region-free definition, valid analysis unit, completeness, parameter stability, interpretability, signal-quality sensitivity and redundancy.
+- Group summaries use medians, interquartile ranges and ranges. Unpaired effect descriptions use Hodges-Lehmann shifts and Cliff's delta.
+- Balanced leave-one-participant-per-group direction agreement is reported as a small-sample sensitivity descriptor.
+- Pooled and condition-centred quality associations are diagnostics only. With eight participant units, no complex quality-adjusted model is treated as stable.
+- Recurrence passes the detector and radius screens but triggers fragmentation and high-velocity quality flags. It is the primary RQA metric, not yet an unconfounded behavioural outcome.
+
 ## Current Interpretation Boundary
 
 Week 5 event tables, Week 6 validation tables and Week 7 core metrics are diagnostics. They must not be used to claim that one condition has more fixations, more saccades, faster saccades, or different visual behaviour.
@@ -142,3 +155,5 @@ A behavioural comparison requires:
 7. Participant pairing is resolved as false; task-phase equivalence remains unavailable.
 8. F2F P3 contains a very high proportion of candidates above the Week 8 700-degrees-per-second physiological quality flag.
 9. Direction entropy depends on binning and the provisional coordinate-axis interpretation.
+10. Week 9 condition contrasts use only four independent units per condition and remain preliminary descriptions.
+11. The primary recurrence metric is strongly associated with F2F fragmentation and high-velocity quality indicators in the current small sample.

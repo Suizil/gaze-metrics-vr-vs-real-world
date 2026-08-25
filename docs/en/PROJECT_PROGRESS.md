@@ -167,11 +167,24 @@ Key outcome:
 
 ### Week 9: Statistical Comparison
 
-- Use an explicitly unpaired participant-level design.
-- Treat the four participants per condition as the independent units; windows and events are nested observations, not extra participants.
-- Prioritise descriptive effect sizes and uncertainty because the demo sample is very small.
-- Add temporal coverage, fragmentation and high-velocity proportion as quality descriptors or covariates only if model complexity is supportable.
-- Keep MultiMatch cross-condition scores exploratory unless genuine task-phase annotations become available.
+Completed:
+
+- Defined seven methodological success criteria and passed all seven.
+- Defined a metric-selection hierarchy that is independent of the apparent AR/F2F difference.
+- Frozen recurrence rate as the supervisor-approved primary RQA metric.
+- Confirmed the 2-degree primary and 1-/3-degree sensitivity radius design.
+- Created eight participant-level summaries and eight unpaired descriptive metric contrasts.
+- Added Hodges-Lehmann shifts, Cliff's delta and balanced leave-one-per-group direction checks.
+- Added 24 signal-quality association diagnostics without fitting an underpowered adjusted model.
+- Added six focused Week 9 tests and a read-only output validator.
+
+Key outcome:
+
+- Recurrence detector stability is 0.900 and its minimum 1/2/3-degree radius stability is 0.881, so it passes both declared project screens.
+- Preliminary medians are 5.41% AR versus 11.59% F2F for recurrence, 330 ms versus 220 ms for fixation duration, and 0.790 versus 0.468 for the restricted main-sequence slope.
+- These directions are not behavioural conclusions: recurrence has condition-centred quality associations of 0.810 with fragmentation and 0.952 with the above-700-degrees-per-second ratio.
+- MultiMatch remains exploratory because genuine task-phase alignment is still unavailable.
+- The complete rationale is documented in `docs/en/WEEK9_SUCCESS_SELECTION_AND_DESCRIPTIVE_COMPARISON.md`.
 
 ### Week 10: Robustness
 
