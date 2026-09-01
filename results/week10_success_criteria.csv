@@ -1,0 +1,7 @@
+criterion_id,criterion,required,observed,status,meaning
+predefined_specs,All predefined robustness specifications are executed.,8,8,pass,Predefinition reduces result-driven method switching.
+core_metric_coverage,"All eight Week 9 metrics receive threshold, duration and quality-exclusion checks.",8,8,pass,Every selected metric receives the same core scrutiny.
+rqa_radius_checks,"Primary recurrence is evaluated at 1, 2 and 3 degrees.",3,3,pass,Radius dependence is visible rather than hidden.
+supervisor_answers,All four supervisor answers are translated into an analysis action and dissertation meaning.,4,4,pass,Evidence gaps become explicit design boundaries.
+central_goal_language,Each metric states what was observed and what it does not mean.,8,8,pass,"Supports clear dissertation writing: what, why and meaning."
+inference_boundary,No robustness row claims population or task-phase inference.,all rows descriptive,50,pass,Direction stability is not statistical or causal proof.

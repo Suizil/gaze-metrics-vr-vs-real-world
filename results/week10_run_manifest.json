@@ -1,0 +1,62 @@
+{
+  "stage": "week10_robustness_and_central_goal_interpretation",
+  "generated_utc": "2026-09-01T04:41:20.751740+00:00",
+  "config": {
+    "week9_participant_values_path": "derived_data/week9/participant_metric_values.csv",
+    "week9_metric_selection_path": "derived_data/week9/metric_selection.csv",
+    "week7_event_path": "derived_data/week7/ivt_events.csv",
+    "week8_rqa_window_path": "derived_data/week8/rqa_window_metrics.csv",
+    "week4_config_path": "config/week4_config_v2.json",
+    "angular_sample_root": "derived_data/week5/angular_samples",
+    "output_root": "derived_data/week10",
+    "compact_output_root": "results",
+    "primary_velocity_threshold_deg_s": 90.0,
+    "sensitivity_velocity_threshold_deg_s": 60.0,
+    "physiological_velocity_limit_deg_s": 700.0,
+    "common_duration_s": 210.0,
+    "primary_rqa_radius_deg": 2.0,
+    "sensitivity_rqa_radii_deg": [
+      1.0,
+      3.0
+    ],
+    "direction_agreement_requirement": 1.0,
+    "quality_exclusion_units": [
+      "F2F_P2",
+      "F2F_P3"
+    ],
+    "main_sequence_minimum_saccades": 10,
+    "direction_bin_count": 8,
+    "participant_design": "independent_groups_not_paired_by_participant_id",
+    "ar_coordinate_system": "unity_left_handed_x_right_y_up_z_forward",
+    "ar_coordinate_status": "confirmed_by_supervisor_2026-09-01",
+    "f2f_calibration_status": "manufacturer_fov_specification_only_no_recording_specific_calibration",
+    "task_phase_status": "no_annotations_available_overall_recording_comparison_only",
+    "session_note_status": "not_available",
+    "inference_status": "robustness_screen_descriptive_no_population_or_task_phase_inference"
+  },
+  "specification_count": 8,
+  "robustness_result_count": 50,
+  "metric_summary_count": 8,
+  "supervisor_answer_count": 4,
+  "manufacturer_question_count": 4,
+  "success_criteria_passed": 6,
+  "success_criteria_total": 6,
+  "classification_counts": {
+    "direction_stable_but_hardware_limited": 3,
+    "direction_stable_but_measurement_limited": 1,
+    "most_defensible_descriptive_difference": 1,
+    "unstable_across_week10_checks": 3
+  },
+  "inference_status": "robustness_screen_descriptive_no_population_or_task_phase_inference",
+  "outputs": [
+    "robustness_specifications.csv",
+    "metric_robustness_results.csv",
+    "metric_robustness_summary.csv",
+    "supervisor_answers.csv",
+    "manufacturer_questions.csv",
+    "central_goal_findings.csv",
+    "success_criteria.csv",
+    "week10_decisions.json",
+    "run_manifest.json"
+  ]
+}

@@ -131,6 +131,20 @@ This is a specification-based approximation rather than recording-specific calib
 - Pooled and condition-centred quality associations are diagnostics only. With eight participant units, no complex quality-adjusted model is treated as stable.
 - Recurrence passes the detector and radius screens but triggers fragmentation and high-velocity quality flags. It is the primary RQA metric, not yet an unconfounded behavioural outcome.
 
+## Week 10 Robustness and Evidence Boundaries
+
+- Eight predefined specifications cover raw I-VT 90/60 degrees per second, full/common-210-second scope, RQA 1/2/3-degree radii, exclusion of fragmented F2F P2 and exclusion of high-velocity F2F P3.
+- The common 210-second interval is an equal-duration sensitivity analysis, not a task phase.
+- Task annotations are not required for pipeline robustness or overall-recording summaries. They are required for phase-matched behavioural claims and cross-condition MultiMatch interpretation.
+- The AR coordinate system is confirmed as Unity: left-handed, +x right, +y up and +z forward. Existing AR angular results do not require numeric reprocessing because the pipeline already used +y vertical and +z forward.
+- Recording-specific F2F calibration remains unavailable. Absolute F2F angular dispersion, amplitude, velocity and RQA-radius results retain the `specification_based_approximation` limitation.
+- Manufacturer questions now request raw-versus-rectified Gaze X/Y semantics, scene-camera intrinsics/distortion or pixel-to-ray mapping, recording-level calibration validation, and Dikablis event-label algorithm details.
+- Session notes are unavailable. Quality failures are described using objective coverage, fragmentation and high-velocity diagnostics without assigning recording-specific causes.
+- Fixation duration is the most defensible current descriptive condition difference.
+- Saccade rate is direction-stable but measurement-limited. Restricted peak velocity, main-sequence slope and recurrence are direction-stable but hardware-limited.
+- Fixation dispersion, saccade amplitude and direction entropy are not used for a condition direction because at least one predefined specification reverses their direction.
+- No Week 10 classification is a population, causal or task-phase-matched inference.
+
 ## Current Interpretation Boundary
 
 Week 5 event tables, Week 6 validation tables and Week 7 core metrics are diagnostics. They must not be used to claim that one condition has more fixations, more saccades, faster saccades, or different visual behaviour.
@@ -157,3 +171,5 @@ A behavioural comparison requires:
 9. Direction entropy depends on binning and the provisional coordinate-axis interpretation.
 10. Week 9 condition contrasts use only four independent units per condition and remain preliminary descriptions.
 11. The primary recurrence metric is strongly associated with F2F fragmentation and high-velocity quality indicators in the current small sample.
+12. F2F angular projection requires manufacturer clarification before absolute angular magnitudes can be defended strongly.
+13. Overall-recording tendencies may still reflect unequal task timing because no phase annotations or session notes are available.
