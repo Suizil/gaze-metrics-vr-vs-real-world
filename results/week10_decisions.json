@@ -1,0 +1,27 @@
+{
+  "central_goals": {
+    "goal_1": "pipeline and method selection",
+    "goal_2": "region-free gaze behaviour differences between F2F and AR"
+  },
+  "task_annotations": {
+    "available": false,
+    "needed_for_primary_robustness": false,
+    "needed_for_phase_matched_or_multimatch_claims": true,
+    "week10_action": "common-duration sensitivity without task-phase labels"
+  },
+  "f2f_calibration": {
+    "recording_specific_metadata_available": false,
+    "current_status": "manufacturer_fov_specification_only_no_recording_specific_calibration",
+    "manufacturer_questions_prepared": true
+  },
+  "ar_coordinates": {
+    "system": "unity_left_handed_x_right_y_up_z_forward",
+    "status": "confirmed_by_supervisor_2026-09-01",
+    "numeric_reprocessing_required": false
+  },
+  "session_notes": {
+    "available": false,
+    "action": "objective quality diagnostics only; no causal assignment"
+  },
+  "inference_status": "robustness_screen_descriptive_no_population_or_task_phase_inference"
+}

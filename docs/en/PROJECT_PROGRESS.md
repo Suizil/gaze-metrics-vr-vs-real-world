@@ -188,9 +188,24 @@ Key outcome:
 
 ### Week 10: Robustness
 
-- Repeat the analysis across detector thresholds.
-- Compare results with and without P2.
-- Compare specification-based angular results with restricted metrics that do not require angular calibration.
+Completed:
+
+- Translated all four supervisor answers into explicit analysis actions and dissertation limits.
+- Confirmed the Unity AR coordinate convention and recorded that no AR numeric rerun is required.
+- Executed eight predefined detector, duration, RQA-radius and quality-exclusion specifications.
+- Recomputed the seven event metrics inside the common first 210 seconds at 90 and 60 degrees per second.
+- Produced 50 participant-level metric/specification results and eight robustness classifications.
+- Prepared two essential and two supporting Dikablis manufacturer questions.
+- Added six focused Week 10 tests and a read-only output validator.
+
+Key outcome:
+
+- Median fixation duration is the only current `most_defensible_descriptive_difference`: F2F is lower than AR in all six applicable specifications.
+- Saccade rate is higher in F2F in all six specifications but remains measurement-limited by fragmentation and angular event detection.
+- Restricted peak velocity, restricted main-sequence slope and RQA recurrence retain their primary direction under every applicable check but remain hardware-limited.
+- Fixation dispersion, saccade amplitude and direction entropy reverse direction under at least one predefined check and are not retained as condition tendencies.
+- Goal 1, pipeline and method selection, is methodologically supported. Goal 2 has a preliminary overall-recording answer, not a population or task-phase-matched conclusion.
+- The complete rationale is documented in `docs/en/WEEK10_ROBUSTNESS_AND_CENTRAL_GOALS.md`.
 
 ### Week 11: Writing and Figures
 

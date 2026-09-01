@@ -1,0 +1,5 @@
+priority,question,needed_for,current_fallback
+1-essential,Are exported Gaze X/Y coordinates referenced to the raw distorted 1920x1080 scene frame or to a rectified image?,Choosing the correct pixel-to-angle projection.,Treat the current pinhole conversion as a specification-based approximation.
+1-essential,"Can Ergoneers provide the Dikablis Glasses 3 scene-camera intrinsic matrix, distortion coefficients, or an official pixel-to-ray mapping for 1920x1080 exports?","Defending absolute angular dispersion, amplitude, velocity and RQA radius.",Use 116/60-degree FOV with an explicit calibration limitation.
+2-helpful,"Does a D-Lab export contain per-recording gaze calibration or validation accuracy/precision metadata, and where is it stored?",Separating device accuracy from participant behaviour.,Report coverage and signal diagnostics only.
+3-optional,"What algorithm, coordinate units and thresholds produce the exported Dikablis fixation/saccade labels?",Interpreting device labels as a detector sanity check.,Continue treating device labels as non-ground-truth references.

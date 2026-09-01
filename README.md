@@ -157,11 +157,13 @@ Week 8 computed 56/56 primary RQA windows and 196/196 primary MultiMatch compari
 
 Week 9 defines success as reproducible participant-level evidence rather than statistical significance. It creates one summary for each of the eight independent condition-by-participant recordings, reports eight unpaired descriptive contrasts, and checks every outcome against three signal-quality descriptors. Recurrence is now the supervisor-approved primary RQA metric: its Week 8 detector stability is 0.900 and its minimum participant-level rank stability across 1-, 2- and 3-degree radii is 0.881. The 2-degree primary radius with 1-/3-degree sensitivity is frozen. Recurrence nevertheless triggers strong quality-association flags, so the first AR/F2F contrasts remain preliminary method and confounding diagnostics.
 
+Week 10 executes eight predefined robustness specifications and produces 50 participant-level metric/specification results. Fixation duration is the most defensible current descriptive difference: F2F is lower under both detector thresholds, full/common-duration scope and both targeted quality exclusions. F2F saccade rate is consistently higher but measurement-limited. Restricted peak velocity, main-sequence slope and recurrence are direction-stable but hardware-limited. Fixation dispersion, saccade amplitude and direction entropy reverse under at least one check and are not retained as condition tendencies. The AR coordinate convention is now confirmed as Unity (+x right, +y up, +z forward); F2F angular calibration remains specification-based pending focused manufacturer information.
+
 ## Planned Work
 
 - Week 9: completed the unpaired participant-level descriptive comparison, success criteria, metric-selection rules and quality-association diagnostics.
-- Week 10: conduct robustness and sensitivity analyses.
+- Week 10: completed detector, duration, RQA-radius and quality-exclusion robustness analyses and central-goal interpretation.
 - Week 11: prepare figures, methods, and results chapters.
 - Week 12: final verification, limitations, and submission package.
 
-See [Week 9 Report](docs/en/WEEK9_SUCCESS_SELECTION_AND_DESCRIPTIVE_COMPARISON.md), [Project Progress](docs/en/PROJECT_PROGRESS.md) and [Method Decisions](docs/en/METHOD_DECISIONS.md) for more detail.
+See [Week 10 Report](docs/en/WEEK10_ROBUSTNESS_AND_CENTRAL_GOALS.md), [Week 9 Report](docs/en/WEEK9_SUCCESS_SELECTION_AND_DESCRIPTIVE_COMPARISON.md), [Project Progress](docs/en/PROJECT_PROGRESS.md) and [Method Decisions](docs/en/METHOD_DECISIONS.md) for more detail.
